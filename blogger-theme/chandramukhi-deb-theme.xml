@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <title><data:blog.pageTitle/></title>
+
+  <!-- Canonical & Open Graph SEO -->
+  <link expr:href='data:blog.canonicalUrl' rel='canonical'/>
+  <meta expr:content='data:blog.pageTitle' property='og:title'/>
+  <meta expr:content='data:blog.metaDescription ? data:blog.metaDescription : "Chandramukhi Deb — DF Lifestyle &amp; Devotion. Spirituality, Bengali cultural heritage, Sacred Conversations &amp; classical arts."' property='og:description'/>
+  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  <meta content='website' property='og:type'/>
+  <b:if cond='data:blog.postImageUrl'>
+    <meta expr:content='data:blog.postImageUrl' property='og:image'/>
+  </b:if>
+
+  <!-- Multilingual Typography (English, Bengali & Hindi) -->
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&amp;family=Hind+Siliguri:wght@400;500;600&amp;family=Noto+Serif+Bengali:wght@500;600;700&amp;family=Noto+Serif+Devanagari:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap' rel='stylesheet'/>
+
+  <b:skin><![CDATA[
+    /*
+      Theme Name: Chandramukhi Deb — DF Lifestyle & Devotion (Lightweight Edition < 2MB)
+      Palette: Pearl White, Ivory, Vermilion, Deep Burgundy, Antique Gold
+    */
+    :root {
+      --bg-pearl: #FAF7F2;
+      --bg-ivory: #F4EDE2;
+      --burgundy: #5B1420;
+      --burgundy-deep: #2E070E;
+      --vermilion: #B82925;
+      --gold: #C69749;
+      --text-main: #241816;
+      --text-muted: #6C5852;
+      --font-serif: 'Cormorant Garamond', 'Noto Serif Bengali', 'Noto Serif Devanagari', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-pearl);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.72;
+    }
+    a { color: var(--burgundy); text-decoration-thickness: 1px; }
+    a:hover { color: var(--vermilion); }
+    img { max-width: 100%; height: auto; }
+    .cd-wrap { width: min(100% - 32px, 1140px); margin: 0 auto; }
+
+    /* Header */
+    .cd-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(198, 151, 73, 0.35);
+    }
+    .cd-header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 14px 0; flex-wrap: wrap;
+    }
+    .cd-brand h1, .cd-brand .title {
+      margin: 0; font-family: var(--font-serif); font-size: 1.55rem; color: var(--burgundy-deep);
+    }
+    .cd-brand p { margin: 2px 0 0; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+    .cd-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .cd-nav a {
+      text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .cd-nav a:hover { background: rgba(198, 151, 73, 0.18); }
+
+    /* Hero Banner (Home) */
+    .cd-hero {
+      padding: 46px 0;
+      background: linear-gradient(180deg, var(--bg-pearl), var(--bg-ivory));
+      border-bottom: 1px solid rgba(104, 23, 37, 0.1);
+      text-align: center;
+    }
+    .cd-hero h2 { font-family: var(--font-serif); font-size: clamp(1.9rem, 3.8vw, 3rem); margin: 0 0 10px; color: var(--burgundy-deep); }
+    .cd-btn {
+      display: inline-block; padding: 10px 22px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--vermilion), var(--burgundy));
+      color: #fff !important; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    }
+
+    /* Main Grid */
+    .cd-layout {
+      display: grid; grid-template-columns: 1fr; gap: 32px; padding: 38px 0 60px;
+    }
+    @media (min-width: 900px) {
+      .cd-layout { grid-template-columns: 2.1fr 0.95fr; }
+    }
+
+    /* Article Cards */
+    .cd-post-card {
+      background: #fff; border: 1px solid rgba(104, 23, 37, 0.12);
+      border-radius: 14px; padding: 26px; margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(46, 7, 14, 0.05);
+    }
+    .cd-post-title {
+      font-family: var(--font-serif); font-size: 1.75rem; margin: 0 0 8px; line-height: 1.2;
+    }
+    .cd-post-meta { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; }
+    .cd-label-pill {
+      display: inline-block; font-size: 0.74rem; padding: 3px 10px; border-radius: 999px;
+      background: rgba(198, 151, 73, 0.16); color: var(--burgundy); text-decoration: none; margin-right: 6px;
+    }
+
+    /* Sidebar Widgets */
+    .cd-sidebar .widget {
+      background: #fff; border: 1px solid rgba(198, 151, 73, 0.35);
+      border-radius: 14px; padding: 20px; margin-bottom: 22px;
+    }
+    .cd-sidebar h2, .cd-sidebar h3 {
+      font-family: var(--font-serif); font-size: 1.3rem; margin: 0 0 12px; color: var(--burgundy-deep);
+    }
+    .cd-search-form { display: flex; gap: 8px; }
+    .cd-search-input {
+      flex: 1; padding: 9px 12px; border: 1px solid rgba(104, 23, 37, 0.25); border-radius: 8px;
+    }
+
+    /* Related Posts */
+    .cd-related { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(198, 151, 73, 0.3); }
+    .cd-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .cd-related-item {
+      background: var(--bg-pearl); padding: 12px; border-radius: 10px;
+      border: 1px solid rgba(104, 23, 37, 0.1); font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .cd-footer {
+      background: #1E1816; color: #DECBB7; padding: 36px 0;
+      border-top: 3px solid var(--gold); text-align: center; font-size: 0.88rem;
+    }
+    .cd-footer a { color: #E2BE78; }
+  ]]></b:skin>
+</head>
+<body>
+  <header class='cd-header'>
+    <div class='cd-wrap cd-header-inner'>
+      <b:section class='cd-brand' id='header-section' maxwidgets='1' showaddelement='no'>
+        <b:widget id='Header1' locked='true' title='Chandramukhi Deb (Header)' type='Header' version='2' visible='true'>
+          <b:includable id='main'>
+            <a expr:href='data:blog.homepageUrl' style='text-decoration:none;'>
+              <h1 class='title'><data:title/></h1>
+            </a>
+            <p>DF Lifestyle &amp; Devotion</p>
+          </b:includable>
+          <b:includable id='behindImageStyle'/>
+          <b:includable id='description'/>
+          <b:includable id='image'/>
+          <b:includable id='title'/>
+        </b:widget>
+      </b:section>
+
+      <nav aria-label='Blog Navigation' class='cd-nav'>
+        <a expr:href='data:blog.homepageUrl'>Home</a>
+        <a expr:href='data:blog.homepageUrl + "search/label/Spirituality"'>Spirituality</a>
+        <a expr:href='data:blog.homepageUrl + "search/label/Sacred%20Conversations"'>Conversations</a>
+        <a expr:href='data:blog.homepageUrl + "search/label/Culture"'>Culture &amp; Saree</a>
+        <!-- Link to Cloudflare Interactive Hub (Update URL after deploying Cloudflare Pages) -->
+        <a class='cd-btn' href='https://www.youtube.com/chandramukhideb' rel='noopener noreferrer' target='_blank'>YouTube &amp; Stotras</a>
+      </nav>
+    </div>
+  </header>
+
+  <b:if cond='data:blog.pageType == "index"'>
+    <section class='cd-hero'>
+      <div class='cd-wrap'>
+        <p style='text-transform:uppercase; letter-spacing:0.16em; font-size:0.78rem; color:var(--vermilion); font-weight:600;'>
+          DF Lifestyle &amp; Devotion • Official Journal
+        </p>
+        <h2>Devotion, Heritage &amp; Thoughtful Expression</h2>
+        <p style='max-width:660px; margin:0 auto 20px; color:var(--text-muted);'>
+          Personal spiritual reflections, Shakti traditions, Bengali culture, music, and Sacred Conversations by Chandramukhi Deb.
+        </p>
+        <div id='google_translate_blogger' style='display:inline-block; margin-top:8px;'/>
+      </div>
+    </section>
+  </b:if>
+
+  <div class='cd-wrap cd-layout'>
+    <main>
+      <b:section id='main-blog-section' showaddelement='yes'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+          <b:includable id='main' var='top'>
+            <b:if cond='data:posts.empty'>
+              <div class='cd-post-card'>
+                <h2>Welcome to Chandramukhi Deb’s Journal</h2>
+                <p>No posts matched this view yet. Explore all reflections from the homepage or check back soon for new essays.</p>
+                <a class='cd-btn' expr:href='data:blog.homepageUrl'>Return Home</a>
+              </div>
+            </b:if>
+
+            <b:loop values='data:posts' var='post'>
+              <article class='cd-post-card'>
+                <b:if cond='data:post.labels'>
+                  <div style='margin-bottom:10px;'>
+                    <b:loop values='data:post.labels' var='label'>
+                      <a class='cd-label-pill' expr:href='data:label.url' rel='tag'><data:label.name/></a>
+                    </b:loop>
+                  </div>
+                </b:if>
+
+                <h2 class='cd-post-title'>
+                  <b:if cond='data:post.link'>
+                    <a expr:href='data:post.link'><data:post.title/></a>
+                  <b:elseif cond='data:post.url'/>
+                    <a expr:href='data:post.url'><data:post.title/></a>
+                  <b:else/>
+                    <data:post.title/>
+                  </b:if>
+                </h2>
+
+                <div class='cd-post-meta'>
+                  Published <data:post.date/>
+                  <b:if cond='data:post.author'> • By <data:post.author.name/></b:if>
+                </div>
+
+                <div class='cd-post-body'>
+                  <data:post.body/>
+                </div>
+
+                <!-- Related Posts Container (Populated dynamically on single post pages via Blogger JSONP) -->
+                <b:if cond='data:blog.pageType == "item"'>
+                  <div class='cd-related' id='cd-related-posts' expr:data-label='data:post.labels.first ? data:post.labels.first.name : ""' expr:data-url='data:post.url'/>
+                </b:if>
+              </article>
+            </b:loop>
+
+            <!-- Older / Newer Posts Navigation -->
+            <div style='display:flex; justify-content:space-between; gap:12px; margin-top:20px;'>
+              <b:if cond='data:newerPageUrl'>
+                <a class='cd-btn' expr:href='data:newerPageUrl'>← Newer Reflections</a>
+              </b:if>
+              <b:if cond='data:olderPageUrl'>
+                <a class='cd-btn' expr:href='data:olderPageUrl'>Older Reflections →</a>
+              </b:if>
+            </div>
+          </b:includable>
+
+          <!-- Required minimal stubs for Blogger Layout v3 -->
+          <b:includable id='aboutPostAuthor'/><b:includable id='addComments'/><b:includable id='commentAuthorAvatar'/><b:includable id='commentDeleteIcon'/><b:includable id='commentForm'/><b:includable id='commentFormIframeSrc'/><b:includable id='commentItem'/><b:includable id='commentList'/><b:includable id='commentPicker'/><b:includable id='comments'/><b:includable id='commentsTitle'/><b:includable id='defaultAdUnit'/><b:includable id='emailPostIcon'/><b:includable id='facebookShare'/><b:includable id='feedLinks'/><b:includable id='feedLinksBody'/><b:includable id='footerBylines'/><b:includable id='headerByline'/><b:includable id='homePageLink'/><b:includable id='iframeComments'/><b:includable id='inlineAd'/><b:includable id='manageComments'/><b:includable id='nextPageLink'/><b:includable id='post'/><b:includable id='postAuthor'/><b:includable id='postBody'/><b:includable id='postBodySnippet'/><b:includable id='postCommentsAndAd'/><b:includable id='postCommentsLink'/><b:includable id='postFooter'/><b:includable id='postFooterAuthorProfile'/><b:includable id='postHeader'/><b:includable id='postJumpLink'/><b:includable id='postLabels'/><b:includable id='postLocation'/><b:includable id='postMeta'/><b:includable id='postMetadataJSONImage'/><b:includable id='postMetadataJSONPublisher'/><b:includable id='postPagination'/><b:includable id='postShareButtons'/><b:includable id='postTimestamp'/><b:includable id='postTitle'/><b:includable id='previousPageLink'/><b:includable id='sharingButton'/><b:includable id='sharingButtonContent'/><b:includable id='sharingButtons'/><b:includable id='sharingButtonsMenu'/><b:includable id='sharingPlatformIcon'/><b:includable id='threadedCommentForm'/><b:includable id='threadedCommentJs'/><b:includable id='threadedComments'/>
+        </b:widget>
+      </b:section>
+    </main>
+
+    <aside class='cd-sidebar'>
+      <b:section id='sidebar-section' showaddelement='yes'>
+        <b:widget id='BlogSearch1' locked='false' title='Search Reflections' type='BlogSearch' version='2' visible='true'>
+          <b:includable id='main'>
+            <h3><data:title/></h3>
+            <form class='cd-search-form' expr:action='data:blog.searchUrl'>
+              <input aria-label='Search blog' class='cd-search-input' name='q' placeholder='Search topics, deities...' type='search'/>
+              <button class='cd-btn' style='border:0; cursor:pointer;' type='submit'>Go</button>
+            </form>
+          </b:includable>
+        </b:widget>
+
+        <b:widget id='FeaturedPost1' locked='false' title='Featured Reflection' type='FeaturedPost' version='2' visible='true'/>
+        <b:widget id='Label1' locked='false' title='Explore Topics' type='Label' version='2' visible='true'/>
+        <b:widget id='PageList1' locked='false' title='Pages' type='PageList' version='2' visible='true'/>
+      </b:section>
+
+      <div class='widget'>
+        <h3>Connect &amp; Follow</h3>
+        <p style='font-size:0.9rem; color:var(--text-muted);'>Follow DF Lifestyle &amp; Devotion across platforms:</p>
+        <p>
+          <a href='https://www.youtube.com/chandramukhideb' rel='noopener noreferrer' target='_blank'>YouTube (@chandramukhideb)</a><br/>
+          <a href='https://www.instagram.com/chandramukhideb' rel='noopener noreferrer' target='_blank'>Instagram (@chandramukhideb)</a>
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <footer class='cd-footer'>
+    <div class='cd-wrap'>
+      <p>© 2026 Chandramukhi Deb • DF Lifestyle &amp; Devotion • Powered cleanly on Blogger</p>
+    </div>
+  </footer>
+
+  <!-- Lightweight Related Posts & Google Translate Loader -->
+  <script type='text/javascript'>
+  //<![CDATA[
+    (function(){
+      var relEl = document.getElementById('cd-related-posts');
+      if (relEl) {
+        var lbl = relEl.getAttribute('data-label');
+        var cur = relEl.getAttribute('data-url');
+        var cb = 'cdRelCb_' + Date.now();
+        window[cb] = function(data) {
+          var entries = (data && data.feed && data.feed.entry) || [];
+          var items = entries.filter(function(e){
+            var l = (e.link || []).find(function(x){ return x.rel === 'alternate'; });
+            return l && l.href !== cur;
+          }).slice(0, 3);
+          if (!items.length) return;
+          var html = '<h3>Related Reflections</h3><div class="cd-related-grid">';
+          items.forEach(function(e){
+            var l = (e.link || []).find(function(x){ return x.rel === 'alternate'; }).href;
+            html += '<div class="cd-related-item"><a href="' + l + '"><strong>' + e.title.$t + '</strong></a></div>';
+          });
+          html += '</div>';
+          relEl.innerHTML = html;
+        };
+        var s = document.createElement('script');
+        var path = lbl ? '/feeds/posts/default/-/' + encodeURIComponent(lbl) : '/feeds/posts/default';
+        s.src = path + '?alt=json-in-script&max-results=4&callback=' + cb;
+        document.body.appendChild(s);
+      }
+    })();
+  //]]>
+  </script>
+</body>
+</html>

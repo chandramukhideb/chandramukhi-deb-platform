@@ -1,0 +1,111 @@
+/* ==========================================================================
+   ADMINISTRATION DASHBOARD STYLESHEET
+   ========================================================================== */
+
+.admin-body {
+  background: #F7F3EC;
+  min-height: 100vh;
+}
+
+.admin-topbar {
+  background: var(--bg-burgundy-deep);
+  color: var(--text-on-dark);
+  padding: 14px 0;
+  border-bottom: 2px solid var(--gold);
+}
+
+.admin-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 28px 0 60px;
+}
+
+@media (min-width: 920px) {
+  .admin-shell {
+    grid-template-columns: 240px 1fr;
+  }
+}
+
+.admin-sidebar {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-nav-btn {
+  text-align: left;
+  padding: 10px 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.admin-nav-btn.active,
+.admin-nav-btn:hover {
+  background: var(--gold-soft);
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+.admin-panel {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.status-approved, .status-active { background: #E3F4EA; color: #196B3A; }
+.status-pending { background: #FFF2D6; color: #8A5A00; }
+.status-hidden, .status-rejected { background: #FDE8E8; color: #9B1C1C; }
+
+.module-order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  background: var(--bg-pearl);
+}

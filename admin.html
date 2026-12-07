@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Owner Administration Dashboard — Chandramukhi Deb</title>
+  <link rel="icon" type="image/png" href="assets/images/logo-seal.png" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:14px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img src="assets/images/logo-seal.png" alt="Logo" class="brand-seal" style="width:36px; height:36px;" />
+        <div>
+          <strong>Chandramukhi Deb — Owner Admin Portal</strong><br />
+          <small id="admin-mode-label" style="color:var(--gold-light);">Checking mode...</small>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a href="index.html" class="btn btn-outline btn-sm" style="color:#fff; border-color:var(--gold-light);">← View Live Site</a>
+        <button type="button" id="admin-logout-btn" class="btn btn-gold btn-sm" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW -->
+  <main id="admin-login-view" class="container" style="max-width:460px; padding:64px 16px;">
+    <div class="admin-panel">
+      <span class="card-tag">Protected Access</span>
+      <h1 style="font-size:1.9rem;">Owner Sign In</h1>
+      <p style="color:var(--text-secondary); font-size:0.92rem;">
+        Sign in with your Supabase administrator account (or use preview passphrase <code>chandramukhi-preview</code> while testing locally before Supabase is connected).
+      </p>
+      <form id="admin-login-form" style="display:grid; gap:12px; margin-top:16px;">
+        <input type="email" id="admin-email" class="form-input" placeholder="Administrator Email" value="owner@chandramukhideb.local" required />
+        <input type="password" id="admin-password" class="form-input" placeholder="Password" required />
+        <button type="submit" class="btn btn-primary">Unlock Dashboard</button>
+        <small id="admin-login-error" style="color:var(--vermilion); font-weight:600;"></small>
+      </form>
+    </div>
+  </main>
+
+  <!-- DASHBOARD SHELL -->
+  <main id="admin-dashboard-view" class="container admin-shell" hidden>
+    <aside class="admin-sidebar" aria-label="Admin Navigation">
+      <button type="button" class="admin-nav-btn active" data-tab="overview">Overview &amp; Analytics</button>
+      <button type="button" class="admin-nav-btn" data-tab="modules">Homepage Layout</button>
+      <button type="button" class="admin-nav-btn" data-tab="settings">Settings, UPI &amp; Socials</button>
+      <button type="button" class="admin-nav-btn" data-tab="gallery">Media Gallery</button>
+      <button type="button" class="admin-nav-btn" data-tab="support">Campaigns &amp; Supporters</button>
+      <button type="button" class="admin-nav-btn" data-tab="enquiries">Enquiries &amp; Newsletter</button>
+      <button type="button" class="admin-nav-btn" data-tab="categories">Content Categories</button>
+    </aside>
+
+    <section class="admin-panel">
+      <!-- OVERVIEW -->
+      <div class="admin-tab" data-tab-panel="overview">
+        <h2>Platform Overview</h2>
+        <div id="admin-stats-grid" class="grid grid-4" style="margin:18px 0 26px;"></div>
+        <div class="notice-box">
+          <strong>Security Reminder:</strong> Never share your Supabase password or Cloudflare Worker API secrets. Visitors on the public website cannot view pending supporter details, emails, or admin controls.
+        </div>
+      </div>
+
+      <!-- HOMEPAGE MODULES -->
+      <div class="admin-tab" data-tab-panel="modules" hidden>
+        <h2>Modular Homepage Sections</h2>
+        <p style="color:var(--text-secondary);">Reorder or hide sections on the public homepage without writing code.</p>
+        <div id="admin-modules-list"></div>
+      </div>
+
+      <!-- SETTINGS, UPI & SOCIALS -->
+      <div class="admin-tab" data-tab-panel="settings" hidden>
+        <h2>Website, Integrations, Payment &amp; Social Settings</h2>
+        <form id="admin-settings-form" style="display:grid; gap:14px; max-width:680px;">
+          <h3>Language &amp; Brand</h3>
+          <label>Default Language
+            <select id="cfg-default-lang" class="form-select">
+              <option value="en">English (Default)</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+              <option value="bn">Bengali (বাংলা)</option>
+            </select>
+          </label>
+          <label>Brand Tagline <input id="cfg-tagline" class="form-input" /></label>
+
+          <h3>Cloudflare &amp; Supabase Connections</h3>
+          <label>Supabase Project URL <input id="cfg-supabase-url" class="form-input" placeholder="https://xyz.supabase.co" /></label>
+          <label>Supabase Public Anon Key <input id="cfg-supabase-key" class="form-input" placeholder="eyJ..." /></label>
+          <label>Cloudflare Worker URL (for AI Chat &amp; Webhooks) <input id="cfg-worker-url" class="form-input" placeholder="https://chandramukhi-api.workers.dev" /></label>
+
+          <h3>Voluntary Support Settings</h3>
+          <label>Indian UPI ID <input id="cfg-upi-id" class="form-input" placeholder="yourname@okaxis" /></label>
+          <label>UPI Payee Name <input id="cfg-upi-name" class="form-input" /></label>
+          <label>International Link (Ko-fi / Buy Me a Coffee / PayPal.me) <input id="cfg-intl-url" class="form-input" placeholder="https://ko-fi.com/..." /></label>
+
+          <h3>Social Media Channels</h3>
+          <div id="admin-social-editor" style="display:grid; gap:10px;"></div>
+
+          <button type="submit" class="btn btn-primary" style="width:fit-content;">Save All Settings</button>
+          <small id="admin-settings-status" style="color:var(--burgundy); font-weight:600;"></small>
+        </form>
+      </div>
+
+      <!-- MEDIA GALLERY -->
+      <div class="admin-tab" data-tab-panel="gallery" hidden>
+        <h2>Manage Media Gallery</h2>
+        <form id="admin-gallery-form" style="display:grid; gap:10px; max-width:560px; margin-bottom:24px;">
+          <input id="gal-title" class="form-input" placeholder="Photo / Media Title" required />
+          <select id="gal-cat" class="form-select">
+            <option>Portraits</option>
+            <option>Traditional Attire</option>
+            <option>Brand &amp; Devotional</option>
+            <option>Cultural Events</option>
+            <option>Behind-the-Scenes</option>
+          </select>
+          <input id="gal-src" class="form-input" placeholder="Image URL (e.g., Cloudflare R2 / GitHub / assets/images/...)" required />
+          <input id="gal-caption" class="form-input" placeholder="Short caption" />
+          <button type="submit" class="btn btn-primary btn-sm" style="width:fit-content;">Add Gallery Item</button>
+        </form>
+        <div id="admin-gallery-list" class="grid grid-3"></div>
+      </div>
+
+      <!-- CAMPAIGNS & SUPPORTERS -->
+      <div class="admin-tab" data-tab-panel="support" hidden>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2>Support Campaigns &amp; Contribution Verification</h2>
+          <button type="button" id="export-contributions-btn" class="btn btn-outline btn-sm">Export Contributions CSV</button>
+        </div>
+
+        <form id="admin-campaign-form" style="display:grid; gap:10px; max-width:560px; margin:16px 0 26px;">
+          <input id="camp-title" class="form-input" placeholder="New Campaign Title" required />
+          <input id="camp-goal" type="number" class="form-input" placeholder="Goal Amount (₹)" required />
+          <textarea id="camp-desc" rows="2" class="form-textarea" placeholder="Campaign description"></textarea>
+          <button type="submit" class="btn btn-gold btn-sm" style="width:fit-content;">Create Campaign</button>
+        </form>
+
+        <h3>Contribution Records</h3>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Supporter</th><th>Amount</th><th>Ref / Method</th><th>Message</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="admin-contributions-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ENQUIRIES & NEWSLETTER -->
+      <div class="admin-tab" data-tab-panel="enquiries" hidden>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2>Contact, Collaborations &amp; Newsletter</h2>
+          <button type="button" id="export-subscribers-btn" class="btn btn-outline btn-sm">Export Subscribers CSV</button>
+        </div>
+
+        <h3 style="margin-top:20px;">Contact &amp; Collaboration Enquiries</h3>
+        <div id="admin-enquiries-list" style="display:grid; gap:12px; margin-bottom:26px;"></div>
+
+        <h3>Newsletter Subscribers</h3>
+        <div id="admin-subscribers-list" style="display:grid; gap:8px;"></div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="admin-tab" data-tab-panel="categories" hidden>
+        <h2>Content Categories</h2>
+        <form id="admin-cat-form" style="display:flex; gap:10px; max-width:520px; margin:14px 0 22px; flex-wrap:wrap;">
+          <input id="cat-name" class="form-input" placeholder="Category Name" required style="flex:1;" />
+          <input id="cat-desc" class="form-input" placeholder="Short description" style="flex:1;" />
+          <button type="submit" class="btn btn-primary btn-sm">Add</button>
+        </form>
+        <div id="admin-cat-list" class="grid grid-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

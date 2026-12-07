@@ -1,0 +1,67 @@
+/* ==========================================================================
+   CHANDRAMUKHI DEB — DF LIFESTYLE & DEVOTION
+   Design Tokens: Bengali Heritage + Divine Feminine + Luxury Editorial
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette */
+  --bg-pearl: #FAF7F2;
+  --bg-ivory: #F4EDE2;
+  --bg-sand: #EBE0CF;
+  --bg-burgundy: #4A0E19;
+  --bg-burgundy-deep: #2E070E;
+  --bg-charcoal: #1E1816;
+
+  /* Accent & Sacred Tones */
+  --vermilion: #B82925;
+  --vermilion-bright: #D13833;
+  --burgundy: #681725;
+  --gold: #C69749;
+  --gold-light: #E2BE78;
+  --gold-soft: rgba(198, 151, 73, 0.16);
+  --rose-subtle: #EAD2CD;
+  --earth-muted: #7C655B;
+
+  /* Text Hierarchy (WCAG AA+ contrast checked) */
+  --text-primary: #241816;
+  --text-secondary: #53403A;
+  --text-muted: #725D56;
+  --text-on-dark: #FAF5EC;
+  --text-on-dark-muted: #DECBB7;
+
+  /* Borders & Surfaces */
+  --surface-card: #FFFFFF;
+  --surface-glass: rgba(250, 247, 242, 0.88);
+  --border-subtle: rgba(104, 23, 37, 0.12);
+  --border-gold: rgba(198, 151, 73, 0.38);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', 'Noto Serif Bengali', 'Noto Serif Devanagari', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Hind Siliguri', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-bengali: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+  --font-hindi: 'Noto Serif Devanagari', 'Noto Sans Devanagari', serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 10px 30px rgba(46, 7, 14, 0.06);
+  --shadow-elevated: 0 18px 46px rgba(46, 7, 14, 0.12);
+  --shadow-gold: 0 8px 28px rgba(198, 151, 73, 0.22);
+
+  /* Spacing & Layout */
+  --container-max: 1220px;
+  --header-height: 76px;
+  --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
