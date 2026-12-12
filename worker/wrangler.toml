@@ -1,0 +1,20 @@
+name = "cd-api"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+# Comma-separated list of sites allowed to call this API (no trailing slashes)
+ALLOWED_ORIGINS = "https://chandramukhideb.blogspot.com,https://chandramukhi-deb.pages.dev"
+SUPABASE_URL = "https://vgadvzkolmwqwjnaacat.supabase.co"
+YT_CHANNEL_ID = "UCdYSwZHwEk8LL-gI75XyBhg"   # your channel (latest-videos feed)
+AI_PROVIDER = "gemini"       # "gemini" (free tier) or "anthropic"
+GEMINI_MODEL = "gemini-3.5-flash-lite"   # pick a free-tier model listed in Google AI Studio; names change often
+MODEL = "claude-haiku-5-5"    # only used if AI_PROVIDER = "anthropic"
+AI_DAILY_CAP = "200"          # hard cap on AI replies per day (cost control)
+
+[[kv_namespaces]]
+binding = "RL"                # rate-limit counters
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# SECRETS (never put in this file). Set each with:  npx wrangler secret put NAME
+#   SUPABASE_SERVICE_KEY, GEMINI_API_KEY (or ANTHROPIC_API_KEY), TURNSTILE_SECRET (optional but recommended), IP_SALT (any long random text)

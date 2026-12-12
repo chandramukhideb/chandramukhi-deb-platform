@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Owner dashboard</title>
+<style>
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f6efe2;color:#2b241c}
+header{background:#1b1814;color:#e6c97a;padding:.7rem 1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+header b{font-family:Georgia,serif;font-size:1.1rem}header button{margin-left:auto}
+nav{display:flex;gap:.4rem;flex-wrap:wrap;padding:.8rem 1rem}
+button{font:inherit;cursor:pointer;border:1px solid #c9a24a;background:#fffaf0;padding:.3rem .7rem}
+button.on,button.p{background:#c9a24a;color:#1b1814}
+main{padding:0 1rem 3rem}.box{max-width:420px;margin:12vh auto;background:#fffaf0;border:1px solid #c9a24a;padding:1.5rem}
+input,textarea{width:100%;font:inherit;padding:.45rem;margin:.25rem 0 .7rem;border:1px solid #c9a24a;background:#fff}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fffaf0}
+td,th{border:1px solid #e0cfa6;padding:.35rem .5rem;text-align:left;vertical-align:top;max-width:280px;overflow-wrap:anywhere}
+th{background:#efe3c4}.msg{color:#a82a1f;min-height:1.4em}form.add{background:#fffaf0;border:1px solid #c9a24a;padding:1rem;margin:1rem 0;max-width:560px}
+</style></head><body>
+<div class="box" id="login"><h2>Owner dashboard</h2>
+<label>Email<input id="em" type="email" autocomplete="username"></label>
+<label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+<button class="p" id="go">Sign in</button><p class="msg" id="lm"></p></div>
+<div class="box" id="mfa" hidden><h2>Two-step login</h2><p id="mfaMsg"></p><div id="mfaQr"></div><label>6-digit code<input id="mfaCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><button class="p" id="mfaGo">Verify</button><p class="msg" id="mfaErr"></p></div>
+<div id="app" hidden>
+<header><b>Chandramukhi — Owner dashboard</b><span id="who"></span><button id="out">Sign out</button></header>
+<nav id="tabs"></nav><main><p class="msg" id="mfaBanner" hidden>Two-step login is not set up yet. <button id="mfaSetup">Set it up</button></p><p class="msg" id="am"></p><div id="add"></div><p><button id="csv">Export this list (CSV)</button> <button id="ref">Refresh</button></p><div class="wrap" id="tbl"></div></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// Fill these two with your NEW Supabase project's URL and "anon / publishable" key (these two are safe to be public).
+const CONFIG={url:'https://vgadvzkolmwqwjnaacat.supabase.co',anon:'REPLACE_WITH_SUPABASE_ANON_KEY'};
+const $=i=>document.getElementById(i),sb=supabase.createClient(CONFIG.url,CONFIG.anon);
+const NOW='@now';
+const TABS={
+ messages:{t:'contact_messages',cols:['created_at','kind','name','email','message','status'],ord:'created_at',acts:[['Read',{status:'read'}],['Replied',{status:'replied'}],['Archive',{status:'archived'}]],del:1},
+ subscribers:{t:'newsletter_subscribers',cols:['consent_at','email','language','status'],ord:'consent_at',acts:[['Confirm',{status:'confirmed',confirmed_at:NOW}],['Unsubscribe',{status:'unsubscribed',unsubscribed_at:NOW}]],del:1},
+ support:{t:'support_records',cols:['created_at','amount_inr','provider','status','supporter_name','message','show_publicly'],ord:'created_at',acts:[['Mark verified',{status:'verified',verified_at:NOW}],['Mark failed',{status:'failed'}]]},
+ comments:{t:'comments',cols:['created_at','display_name','body','post_url','status'],ord:'created_at',acts:[['Approve',{status:'approved'}],['Reject',{status:'rejected'}]],del:1},
+ campaigns:{t:'campaigns',cols:['created_at','slug','title','goal_inr','is_published'],ord:'created_at',acts:[['Publish',{is_published:true}],['Hide',{is_published:false}]],del:1,
+  add:[['slug','Short name (letters, no spaces)'],['bn','Title (Bengali)'],['hi','Title (Hindi)'],['en','Title (English)']],
+  build:v=>({slug:v.slug,title:{bn:v.bn,hi:v.hi,en:v.en}})},
+ social:{t:'social_links',cols:['sort_order','platform','url','is_visible'],ord:'sort_order',acts:[['Show',{is_visible:true}],['Hide',{is_visible:false}]],del:1,
+  add:[['platform','Platform name'],['url','Full link (https://...)']],build:v=>({platform:v.platform,url:v.url})},
+ gallery:{t:'gallery_items',cols:['created_at','category','ai_label','image_url','is_published'],ord:'created_at',acts:[['Publish',{is_published:true}],['Hide',{is_published:false}]],del:1,
+  add:[['category','Category: devotional, creative or behind'],['title','Title'],['image_url','Image link (https://...)'],['alt','Description of the image (for screen readers)'],['ai','AI label: enhanced, generated, or leave empty']],build:v=>({category:v.category,title:{en:v.title},image_url:v.image_url,alt_text:{en:v.alt},ai_label:['enhanced','generated'].includes(v.ai)?v.ai:''})},
+ services:{t:'services',cols:['sort_order','grp','slug','price_from_inr','turnaround_days','is_active'],ord:'sort_order',acts:[['Show',{is_active:true}],['Hide',{is_active:false}]],del:1,
+  add:[['slug','Short name (lowercase letters, numbers, hyphens)'],['grp','Group: studio or creative'],['t_en','Title (English)'],['t_bn','Title (Bengali)'],['t_hi','Title (Hindi)'],['s_en','Short description (English)'],['d_en','What the customer gets (English, separate items with ;)'],['price','Price from, in rupees (leave empty = price on request)'],['days','Turnaround in days (optional)'],['r_en','Revision policy (English)'],['pay','Advance payment link, https (optional)']],
+  build:v=>({slug:v.slug.toLowerCase(),grp:v.grp==='creative'?'creative':'studio',title:{en:v.t_en,bn:v.t_bn,hi:v.t_hi},summary:{en:v.s_en},deliverables:{en:v.d_en?v.d_en.split(';').map(x=>x.trim()).filter(Boolean):[]},price_from_inr:v.price===''?null:Number(v.price),turnaround_days:v.days===''?null:parseInt(v.days,10),revision_policy:{en:v.r_en},payment_link:v.pay||null})},
+ products:{t:'products',cols:['sort_order','kind','slug','price_inr','is_active'],ord:'sort_order',acts:[['Show',{is_active:true}],['Hide',{is_active:false}]],del:1,
+  add:[['slug','Short name (lowercase letters, numbers, hyphens)'],['kind','Kind: journal, planner, tracker, ebook, guide, art, template, audio or other'],['t_en','Title (English)'],['t_bn','Title (Bengali)'],['t_hi','Title (Hindi)'],['s_en','Short description (English)'],['price','Price in rupees (0 = free)'],['pay','Payment page link, https (optional)'],['file','Private note: where the file is kept (never shown)']],
+  build:v=>({slug:v.slug.toLowerCase(),kind:v.kind||'other',title:{en:v.t_en,bn:v.t_bn,hi:v.t_hi},summary:{en:v.s_en},price_inr:v.price===''?0:Number(v.price),payment_link:v.pay||null,file_note:v.file||null})},
+ orders:{t:'orders',cols:['order_code','created_at','item_type','item_title','customer_email','amount_inr','status'],ord:'created_at',
+  acts:[['Awaiting payment',{status:'awaiting_payment',updated_at:NOW}],['Paid',{status:'paid',updated_at:NOW}],['In progress',{status:'in_progress',updated_at:NOW}],['Delivered',{status:'delivered',updated_at:NOW}],['Cancelled',{status:'cancelled',updated_at:NOW}],['Refunded',{status:'refunded',updated_at:NOW}]],del:1,
+  add:[['item_type','Type: service or product'],['item_title','What was ordered'],['customer_name','Customer name'],['customer_email','Customer email'],['amount','Amount in rupees (optional)'],['notes','Private notes (optional)']],
+  build:v=>({item_type:v.item_type==='product'?'product':'service',item_title:v.item_title,customer_name:v.customer_name||null,customer_email:v.customer_email,amount_inr:v.amount===''?null:Number(v.amount),notes:v.notes||null})},
+ series:{t:'series_videos',cols:['series','n','youtube_id','created_at'],ord:'created_at',pks:['series','n'],acts:[],del:1,
+  add:[['series','Series code: sc, mv or nd'],['n','Episode number in that list'],['youtube_id','YouTube video ID (11 characters)']],build:v=>({series:v.series.toLowerCase(),n:parseInt(v.n,10),youtube_id:v.youtube_id})},
+ setup:{special:true,cols:[],acts:[]},
+ settings:{t:'site_settings',cols:['key','value','is_public','updated_at'],ord:'key',pk:'key',del:1,acts:[],
+  add:[['key','Setting name'],['value','Value (text)']],build:v=>({key:v.key,value:v.value,is_public:true})}
+};
+let cur='messages',rows=[];
+const msg=(id,t)=>$(id).textContent=t||'';
+async function gate(){const {data:{session}}=await sb.auth.getSession();if(!session)return show(false);
+ const {data}=await sb.from('admin_users').select('role').eq('user_id',session.user.id).maybeSingle();
+ if(!data){await sb.auth.signOut();msg('lm','This account is not an administrator.');return show(false)}
+ $('who').textContent=session.user.email+' ('+data.role+')';
+ const {data:a}=await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+ if(a&&a.currentLevel==='aal1'&&a.nextLevel==='aal2'){const {data:f}=await sb.auth.mfa.listFactors();mfaFactor=((f&&f.totp)||[]).find(x=>x.status==='verified')||null;if(mfaFactor)return showMfa('Enter the 6-digit code from your authenticator app.')}
+ show(true);$('mfaBanner').hidden=!(a&&a.currentLevel==='aal1'&&a.nextLevel==='aal1');tab('messages')}
+let mfaFactor=null;
+function showMfa(t){$('login').hidden=true;$('app').hidden=true;$('mfa').hidden=false;$('mfaMsg').textContent=t;$('mfaErr').textContent='';$('mfaCode').value=''}
+$('mfaGo').onclick=async()=>{if(!mfaFactor)return;const ch=await sb.auth.mfa.challenge({factorId:mfaFactor.id});if(ch.error)return $('mfaErr').textContent='Could not start the check. Try again.';const v=await sb.auth.mfa.verify({factorId:mfaFactor.id,challengeId:ch.data.id,code:$('mfaCode').value.trim()});if(v.error)return $('mfaErr').textContent='That code did not work.';gate()};
+$('mfaSetup').onclick=async()=>{const {data,error}=await sb.auth.mfa.enroll({factorType:'totp'});if(error)return msg('am',error.message);mfaFactor={id:data.id};const q=$('mfaQr');q.replaceChildren();const im=document.createElement('img');im.src=data.totp.qr_code;im.alt='QR code';im.width=180;im.height=180;q.appendChild(im);const p=document.createElement('p');p.textContent='Or type this key: '+data.totp.secret;q.appendChild(p);showMfa('Scan the picture with an authenticator app, then type the 6-digit code it shows.')};
+function show(on){$('mfa').hidden=true;$('login').hidden=on;$('app').hidden=!on}
+$('go').onclick=async()=>{msg('lm','');const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(error)return msg('lm','Sign-in failed.');$('pw').value='';gate()};
+$('out').onclick=async()=>{await sb.auth.signOut();show(false)};
+$('ref').onclick=()=>load();
+function tab(k){cur=k;$('tabs').replaceChildren(...Object.keys(TABS).map(n=>{const b=document.createElement('button');b.textContent=n;if(n===k)b.className='on';b.onclick=()=>tab(n);return b}));addForm();load()}
+function addForm(){const c=TABS[cur],box=$('add');box.replaceChildren();if(!c.add)return;
+ const f=document.createElement('form');f.className='add';const inp={};
+ c.add.forEach(([k,l])=>{const lb=document.createElement('label');lb.textContent=l;const i=document.createElement('input');inp[k]=i;lb.appendChild(i);f.appendChild(lb)});
+ const b=document.createElement('button');b.className='p';b.textContent='Add';f.appendChild(b);
+ f.onsubmit=async e=>{e.preventDefault();const v={};for(const k in inp)v[k]=inp[k].value.trim();
+  const {error}=await sb.from(c.t).insert(c.build(v));msg('am',error?'Could not add: '+error.message:'Added.');if(!error){f.reset();load()}};
+ box.appendChild(f)}
+async function load(){const c=TABS[cur];msg('am','');if(c.special)return setup();const {data,error}=await sb.from(c.t).select('*').order(c.ord,{ascending:false}).limit(500);
+ if(error){rows=[];msg('am',error.message);return draw()}rows=data;draw()}
+function draw(){const c=TABS[cur],pk=c.pk||'id',t=document.createElement('table'),h=t.createTHead().insertRow();
+ [...c.cols,'actions'].forEach(x=>{const th=document.createElement('th');th.textContent=x;h.appendChild(th)});
+ const tb=t.createTBody();rows.forEach(r=>{const tr=tb.insertRow();
+  c.cols.forEach(k=>{const v=r[k];tr.insertCell().textContent=v&&typeof v==='object'?JSON.stringify(v):(v??'')});
+  const td=tr.insertCell();
+  (c.acts||[]).forEach(([l,patch])=>td.appendChild(btn(l,async()=>{const p={};for(const k in patch)p[k]=patch[k]===NOW?new Date().toISOString():patch[k];
+   const {error}=await sb.from(c.t).update(p).eq(pk,r[pk]);msg('am',error?error.message:'Saved.');load()})));
+  if(c.del)td.appendChild(btn('Delete',async()=>{if(!confirm('Delete permanently?'))return;const q=sb.from(c.t).delete();const {error}=await (c.pks?q.match(Object.fromEntries(c.pks.map(k=>[k,r[k]]))):q.eq(pk,r[pk]));msg('am',error?error.message:'Deleted.');load()}))});
+ $('tbl').replaceChildren(t)}
+async function setup(){const {data:{session}}=await sb.auth.getSession(),box=document.createElement('div');
+ const r=await fetch('/api/admin/setup-check',{headers:{Authorization:'Bearer '+session.access_token}}).catch(()=>null);
+ if(!r||!r.ok){box.textContent='Could not reach the API ('+(r?r.status:'network error')+'). Is the site deployed with its Functions, KV binding and variables?';$('tbl').replaceChildren(box);return}
+ const j=await r.json(),ul=document.createElement('ul');j.checks.forEach(c=>{const li=document.createElement('li');li.textContent=(c.ok?'\u2714 ':'\u2718 ')+c.name;li.style.color=c.ok?'#2a6b2a':'#a82a1f';ul.appendChild(li)});box.appendChild(ul);$('tbl').replaceChildren(box)}
+function btn(l,f){const b=document.createElement('button');b.textContent=l;b.onclick=f;return b}
+$('csv').onclick=()=>{const c=TABS[cur],q=v=>'"'+String(v&&typeof v==='object'?JSON.stringify(v):(v??'')).replace(/"/g,'""')+'"';
+ const keys=rows.length?Object.keys(rows[0]):c.cols,lines=[keys.join(',')].concat(rows.map(r=>keys.map(k=>q(r[k])).join(',')));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv'}));a.download=cur+'-'+new Date().toISOString().slice(0,10)+'.csv';a.click()};
+gate();
+</script></body></html>

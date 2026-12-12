@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<meta content='#1b1814' name='theme-color'/>
+<title><b:if cond='data:view.isHomepage'>Chandramukhi Deb &#8212; DF Lifestyle &amp; Devotion<b:else/><data:view.title.escaped/> | Chandramukhi Deb</b:if></title>
+<b:include data='blog' name='all-head-content'/>
+<link href='https://fonts.googleapis.com' rel='preconnect'/>
+<link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Hind+Siliguri:wght@400;500&amp;family=Noto+Serif+Bengali:wght@500;600&amp;display=swap' rel='stylesheet'/>
+<b:if cond='data:view.isHomepage'>
+<script type='application/ld+json'><![CDATA[{"@context":"https://schema.org","@type":"WebSite","name":"Chandramukhi Deb","alternateName":"DF Lifestyle & Devotion","url":"https://chandramukhideb.blogspot.com/","sameAs":["https://www.youtube.com/@chandramukhideb","https://www.instagram.com/chandramukhideb"]}]]></script>
+</b:if>
+<b:skin><![CDATA[
+:root{--ink:#1b1814;--gold:#c9a24a;--gold2:#e6c97a;--red:#a82a1f;--bg:#f6efe2;--fg:#2b241c;--card:#fffaf0;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1814;--fg:#eadfc9;--card:#25201a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.75 "Hind Siliguri",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Cormorant Garamond","Noto Serif Bengali",serif;font-weight:600;line-height:1.25;margin:0 0 .6rem}
+:lang(bn) h1,:lang(bn) h2,:lang(bn) h3{font-family:"Noto Serif Bengali","Cormorant Garamond",serif}
+a{color:var(--red)}@media(prefers-color-scheme:dark){a{color:var(--gold2)}}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:.5rem;z-index:99}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:20}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.8rem;padding:.5rem 4vw;background:rgba(27,24,20,.95);backdrop-filter:blur(8px);color:#eadfc9}
+.top a{color:inherit;text-decoration:none}.brand{display:flex;align-items:center;gap:.6rem;font-family:"Cormorant Garamond",serif;font-size:1.25rem;font-weight:600}
+.brand img{width:42px;height:42px;border-radius:50%}
+.top nav{margin-left:auto;display:flex;gap:1.1rem;flex-wrap:wrap}.top nav a{font-size:.93rem}.top nav a:hover{color:var(--gold2)}
+.lang button{background:none;border:1px solid var(--gold);color:var(--gold2);padding:.15rem .5rem;cursor:pointer;font:inherit;font-size:.82rem}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.hero{background:radial-gradient(ellipse at 50% 100%,#3a2a12 0,#1b1814 65%);color:#f1e6cf;text-align:center;padding:3.5rem 6vw 4rem}
+.hero h1{font-size:clamp(2rem,5.5vw,3.6rem);max-width:15em;margin:.6rem auto}.hero p{max-width:34em;margin:.6rem auto 1.5rem;opacity:.9}
+.lotus{width:150px;filter:drop-shadow(0 0 18px rgba(230,201,122,.35))}
+.pt{fill:#c9a24a;stroke:#8a6a22;stroke-width:.6;transform-box:view-box;transform-origin:100px 100px;animation:bl 1.5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes bl{from{transform:scale(0);opacity:0}}
+.btn{display:inline-block;padding:.7rem 1.4rem;border:1px solid var(--gold);color:var(--gold2)!important;text-decoration:none;margin:.3rem}
+.btn.f{background:var(--gold);color:var(--ink)!important}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.strip{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;padding:1.2rem 5vw;border-bottom:1px solid rgba(201,162,74,.4)}
+.strip a{border:1px solid var(--gold);border-radius:2rem;padding:.3rem .9rem;font-size:.9rem;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:3rem 5vw}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.4rem}
+.card{background:var(--card);border:1px solid rgba(201,162,74,.45);display:flex;flex-direction:column;overflow:hidden}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.card .in{padding:1rem 1.1rem 1.2rem}.card h2{font-size:1.35rem}.card h2 a{text-decoration:none;color:inherit}
+.meta{font-size:.82rem;opacity:.75}.tags a{font-size:.8rem;margin-right:.6rem}
+.post-body{font-size:1.05rem}.post-body img{max-width:100%;height:auto}.post-body iframe{max-width:100%}
+.post-body .separator a{margin:0!important}
+.pager{display:flex;justify-content:space-between;margin-top:2rem;gap:1rem}
+.search{display:flex;gap:.4rem;margin:0 0 1.5rem}.search input{flex:1;padding:.55rem .8rem;border:1px solid var(--gold);background:var(--card);color:var(--fg);font:inherit}
+.search button{border:1px solid var(--gold);background:var(--gold);color:var(--ink);padding:0 1rem;cursor:pointer;font:inherit}
+.topics a{display:inline-block;border:1px solid var(--gold);border-radius:2rem;padding:.15rem .8rem;margin:.2rem;font-size:.88rem;text-decoration:none}
+#related{margin-top:2.5rem}#related a{display:block;padding:.4rem 0;border-bottom:1px solid rgba(201,162,74,.35)}
+footer{background:var(--ink);color:#cdbf9f;text-align:center;padding:2rem 6vw;font-size:.9rem}footer a{color:var(--gold2);margin:0 .5rem}
+#up{position:fixed;right:14px;bottom:14px;border:1px solid var(--gold);background:var(--ink);color:var(--gold2);width:42px;height:42px;border-radius:50%;cursor:pointer;display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+]]></b:skin>
+</head>
+<body>
+<a class='skip' href='#main' data-t='skip'>Skip to content</a>
+<div id='bar'></div>
+<header class='top'>
+<a class='brand' expr:href='data:blog.homepageUrl'><img alt='DF Lifestyle and Devotion seal' height='42' src='https://chandramukhi-deb.pages.dev/assets/images/logo-seal.png' width='42'/><span>Chandramukhi Deb</span></a>
+<nav aria-label='Main'>
+<a expr:href='data:blog.homepageUrl' data-t='n1'>Writings</a>
+<a href='https://chandramukhi-deb.pages.dev/' data-t='n2'>Sanctuary</a>
+<a href='https://chandramukhi-deb.pages.dev/gallery.html' data-t='n3'>Gallery</a>
+<a href='https://chandramukhi-deb.pages.dev/series.html' data-t='n6'>Series</a>
+<a href='https://chandramukhi-deb.pages.dev/peethas.html' data-t='n7'>Peethas</a>
+<a href='https://chandramukhi-deb.pages.dev/#videos' data-t='n4'>Videos</a>
+<a href='https://chandramukhi-deb.pages.dev/#support' data-t='n5'>Support</a>
+</nav>
+<div class='lang' role='group' aria-label='Language'><button aria-pressed='true' data-l='bn'>&#2476;&#2494;&#2434;</button> <button aria-pressed='false' data-l='hi'>&#2361;&#2367;&#2306;</button> <button aria-pressed='false' data-l='en'>EN</button></div>
+</header>
+
+<b:if cond='data:view.isHomepage'>
+<div class='hero'>
+<svg aria-label='Lotus' class='lotus' id='lotus' role='img' viewBox='0 0 200 200'><g id='petals'/><circle cx='100' cy='100' fill='#1b1814' r='21' stroke='#c9a24a'/><text fill='#e6c97a' font-size='26' text-anchor='middle' x='100' y='109'>&#2384;</text></svg>
+<h1 data-t='tag'>Devotion, beauty and the Divine Feminine &#8212; one journey.</h1>
+<p data-t='intro'>Welcome to the personal digital home of Chandramukhi Deb.</p>
+<a class='btn f' href='https://chandramukhi-deb.pages.dev/' data-t='c1'>Enter the Sanctuary</a>
+<a class='btn' href='#writings' data-t='c2'>Read the Writings</a>
+</div>
+<div class='strip'>
+<a href='https://chandramukhi-deb.pages.dev/#journey' data-t='sj'>Journey</a>
+<a href='https://chandramukhi-deb.pages.dev/#pause' data-t='sb'>Breathe</a>
+<a href='https://chandramukhi-deb.pages.dev/#videos' data-t='n4'>Videos</a>
+<a href='https://chandramukhi-deb.pages.dev/gallery.html' data-t='n3'>Gallery</a>
+<a href='https://chandramukhi-deb.pages.dev/#support' data-t='n5'>Support</a>
+</div>
+</b:if>
+
+<main class='wrap' id='main'>
+<form action='/search' class='search' method='get' role='search'><input aria-label='Search' data-tp='ph' name='q' placeholder='Search writings' type='search'/><button data-t='go' type='submit'>Search</button></form>
+<b:section class='body' id='page_body' showaddelement='false'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+<b:includable id='main' var='this'>
+<b:if cond='data:view.isError'>
+<h1>404</h1><p data-t='nf'>This page could not be found.</p><p><a expr:href='data:blog.homepageUrl' data-t='back'>Back to writings</a></p>
+<b:elseif cond='data:view.isSingleItem'/>
+<article>
+<b:loop values='data:posts' var='post'>
+<h1><data:post.title/></h1>
+<b:if cond='data:view.isPost'><p class='meta'><data:post.date/></p></b:if>
+<div class='post-body'><data:post.body/></div>
+<b:if cond='data:view.isPost'>
+<b:if cond='data:post.labels'><p class='tags'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></p></b:if>
+<div id='related'/>
+</b:if>
+</b:loop>
+</article>
+<div class='pager'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl' data-t='newer'>&#8592; Newer</a></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl' data-t='older'>Older &#8594;</a></b:if></div>
+<b:else/>
+<h2 id='writings'><b:if cond='data:view.isLabelSearch'><data:view.search.label/><b:elseif cond='data:view.isSearch'/><data:view.search.query/><b:else/><span data-t='latest'>Latest writings</span></b:if></h2>
+<div class='grid'>
+<b:loop values='data:posts' var='post'>
+<article class='card'>
+<b:if cond='data:post.featuredImage'><a expr:href='data:post.url' tabindex='-1'><img alt='' expr:src='data:post.featuredImage' loading='lazy'/></a></b:if>
+<div class='in'>
+<p class='meta'><data:post.date/></p>
+<h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+<b:if cond='data:post.snippet'><p><data:post.snippet/></p></b:if>
+</div>
+</article>
+</b:loop>
+</div>
+<div class='pager'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl' data-t='newer'>&#8592; Newer</a></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl' data-t='older'>Older &#8594;</a></b:if></div>
+</b:if>
+</b:includable>
+</b:widget>
+</b:section>
+<b:section class='topics' id='topics' maxwidgets='1' showaddelement='false'>
+<b:widget id='Label1' locked='false' title='Topics' type='Label' version='2' visible='true'>
+<b:includable id='main' var='this'><b:if cond='data:labels'><div class='topics'><h3><data:title/></h3><b:loop values='data:labels' var='label'><a expr:href='data:label.url'><data:label.name/></a></b:loop></div></b:if></b:includable>
+</b:widget>
+</b:section>
+</main>
+
+<footer>
+<p><a href='https://www.youtube.com/@chandramukhideb'>YouTube</a><a href='https://www.instagram.com/chandramukhideb'>Instagram</a><a href='https://chandramukhi-deb.pages.dev/privacy.html' data-t='n8'>Privacy</a><a href='https://chandramukhi-deb.pages.dev/#connect' data-t='con'>Connect</a></p>
+<p>&#169; Chandramukhi Deb &#8226; DF Lifestyle &amp; Devotion</p>
+<b:section class='attr' id='footer' maxwidgets='1' showaddelement='false'>
+<b:widget id='Attribution1' locked='true' title='' type='Attribution' version='2' visible='true'>
+<b:includable id='main'><div><b:eval expr='data:content'/></div></b:includable>
+</b:widget>
+</b:section>
+</footer>
+<button aria-label='Back to top' id='up' type='button'>&#8593;</button>
+
+<script defer='defer' src='https://chandramukhi-deb.pages.dev/assets/cd-client.js' data-api='https://chandramukhi-deb.pages.dev' data-chat='1'></script>
+<script>//<![CDATA[
+(function(){
+var T={bn:{n1:"লেখা",n6:"সিরিজ",n7:"শক্তিপীঠ",n8:"গোপনীয়তা",sj:"যাত্রা",sb:"বিরতি",n2:"পবিত্র আঙিনা",n3:"গ্যালারি",n4:"ভিডিও",n5:"সহযোগিতা",tag:"ভক্তি, সৌন্দর্য ও দেবীশক্তি — একটি যাত্রা।",intro:"চন্দ্রমুখী দেবের নিজস্ব ডিজিটাল আঙিনায় আপনাকে স্বাগত।",c1:"আঙিনায় প্রবেশ করুন",c2:"লেখা পড়ুন",go:"খুঁজুন",ph:"লেখা খুঁজুন",latest:"সাম্প্রতিক লেখা",newer:"← নতুন",older:"পুরনো →",nf:"পৃষ্ঠাটি পাওয়া যায়নি।",back:"লেখায় ফিরুন",con:"যোগাযোগ",skip:"মূল অংশে যান",rel:"আরও পড়ুন"},
+hi:{n1:"लेख",n6:"श्रृंखला",n7:"शक्तिपीठ",n8:"गोपनीयता",sj:"यात्रा",sb:"विराम",n2:"पवित्र आँगन",n3:"गैलरी",n4:"वीडियो",n5:"सहयोग",tag:"भक्ति, सौंदर्य और दिव्य नारीशक्ति — एक यात्रा।",intro:"चन्द्रमुखी देब के अपने डिजिटल आँगन में आपका स्वागत है।",c1:"आँगन में प्रवेश करें",c2:"लेख पढ़ें",go:"खोजें",ph:"लेख खोजें",latest:"हाल के लेख",newer:"← नया",older:"पुराना →",nf:"यह पृष्ठ नहीं मिला।",back:"लेखों पर लौटें",con:"संपर्क",skip:"मुख्य भाग पर जाएँ",rel:"और पढ़ें"},
+en:{n1:"Writings",n6:"Series",n7:"Peethas",n8:"Privacy",sj:"Journey",sb:"Breathe",n2:"Sanctuary",n3:"Gallery",n4:"Videos",n5:"Support",tag:"Devotion, beauty and the Divine Feminine — one journey.",intro:"Welcome to the personal digital home of Chandramukhi Deb.",c1:"Enter the Sanctuary",c2:"Read the Writings",go:"Search",ph:"Search writings",latest:"Latest writings",newer:"← Newer",older:"Older →",nf:"This page could not be found.",back:"Back to writings",con:"Connect",skip:"Skip to content",rel:"Keep reading"}};
+var L="bn";try{L=localStorage.getItem("cd-lang")||"bn"}catch(e){}
+function set(l){L=l;try{localStorage.setItem("cd-lang",l)}catch(e){}
+document.querySelectorAll("[data-t]").forEach(function(e){var v=T[l][e.getAttribute("data-t")];if(v)e.textContent=v});
+document.querySelectorAll("[data-tp]").forEach(function(e){e.placeholder=T[l][e.getAttribute("data-tp")]});
+document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===l)});
+var r=document.getElementById("rh");if(r)r.textContent=T[l].rel}
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){set(b.getAttribute("data-l"))}});
+var P=document.getElementById("petals");
+if(P){var NS="http://www.w3.org/2000/svg";[[0,"M100 100C76 72 84 40 100 14C116 40 124 72 100 100Z",0],[22.5,"M100 100C82 78 88 54 100 34C112 54 118 78 100 100Z",.5]].forEach(function(r){for(var i=0;i<8;i++){var g=document.createElementNS(NS,"g");g.setAttribute("transform","rotate("+(r[0]+i*45)+" 100 100)");var p=document.createElementNS(NS,"path");p.setAttribute("d",r[1]);p.setAttribute("class","pt");p.style.setProperty("--d",(r[2]+i*.12)+"s");g.appendChild(p);P.appendChild(g)}})}
+var bar=document.getElementById("bar"),up=document.getElementById("up");
+window.addEventListener("scroll",function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+"%";up.style.display=h.scrollTop>600?"block":"none"},{passive:true});
+up.onclick=function(){window.scrollTo({top:0})};
+var rel=document.getElementById("related"),lab=document.querySelector(".tags a");
+if(rel&&lab){var cu=location.href.split("?")[0],n=encodeURIComponent(lab.textContent);
+fetch("/feeds/posts/summary/-/"+n+"?alt=json&max-results=6").then(function(r){return r.json()}).then(function(j){
+var es=(j.feed.entry||[]).filter(function(e){return e.link.some(function(l){return l.rel==="alternate"&&l.href!==cu})}).slice(0,4);
+if(!es.length)return;var h=document.createElement("h3");h.id="rh";rel.appendChild(h);
+es.forEach(function(e){var a=document.createElement("a");e.link.forEach(function(l){if(l.rel==="alternate")a.href=l.href});a.textContent=e.title.$t;rel.appendChild(a)});set(L)}).catch(function(){})}
+set(L);
+})();
+//]]></script>
+</body>
+</html>
