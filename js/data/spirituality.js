@@ -139,7 +139,7 @@ export const MUSIC_AND_ARTS = [
     type: "Devi & Shiva Stotra",
     title: "Ardhanarishwara Stotram — Visual & Devotional Reflection",
     platform: "YouTube • DF Lifestyle & Devotion",
-    url: "https://www.youtube.com/chandramukhideb",
+    url: "https://www.youtube.com/@chandramukhideb",
     description: "Chant and visual meditation celebrating the unified grace of Shiva and Shakti."
   },
   {
@@ -147,7 +147,7 @@ export const MUSIC_AND_ARTS = [
     type: "Shyama Sangeet & Devi Bhajan",
     title: "Shyama Sangeet & Ramprasadi Traditions of Bengal",
     platform: "Curated Audio & Video",
-    url: "https://www.youtube.com/chandramukhideb",
+    url: "https://www.youtube.com/@chandramukhideb",
     description: "Exploring the soulful Bengali devotional songs of Ramprasad Sen and Kamalakanta, speaking to Maa Kali with intimate honesty."
   },
   {
@@ -155,7 +155,7 @@ export const MUSIC_AND_ARTS = [
     type: "Radha-Krishna Compositions",
     title: "Padavali Kirtan & Classical Devotional Melodies",
     platform: "Classical & Bhakti Series",
-    url: "https://www.youtube.com/chandramukhideb",
+    url: "https://www.youtube.com/@chandramukhideb",
     description: "Lyrical expressions of Radha-Krishna devotion rooted in classical ragas and Bengali Vaishnava poetry."
   },
   {
@@ -163,7 +163,7 @@ export const MUSIC_AND_ARTS = [
     type: "Classical & Devotional Dance",
     title: "Abhinaya, Mudra & Storytelling in Indian Dance",
     platform: "Arts & Movement",
-    url: "https://www.youtube.com/chandramukhideb",
+    url: "https://www.youtube.com/@chandramukhideb",
     description: "How classical mudras and graceful movement turn poetry and stotras into living visual prayer."
   }
 ];
@@ -207,5 +207,50 @@ export const LIFESTYLE_GUIDES = [
     title: "Peaceful Home Sanctuary & Daily Rhythm",
     tag: "Home & Self-Care",
     summary: "Arranging brass lamps, fresh flowers, morning herbal care, and unhurried moments of stillness at home."
+  }
+];
+
+export const SERVICES_OFFERINGS = [
+  {
+    id: "srv-dialogue",
+    category: "1-on-1 Session",
+    title: "Sacred Reflection & Life Dialogue",
+    summary: "A calm, confidential 1-on-1 conversation on rational spirituality, personal clarity, devotion, and navigating life transitions with dignity.",
+    format: "Online Video / Audio • By Appointment"
+  },
+  {
+    id: "srv-sringar",
+    category: "Styling & Heritage",
+    title: "Bengali Saree & Solah Shringar Consultation",
+    summary: "Personalized guidance on handloom saree selection, traditional draping, jewellery, alta, and dignified feminine aesthetics for shoots or festivals.",
+    format: "Personalized Lookbook & Call"
+  },
+  {
+    id: "srv-study",
+    category: "Group Circle",
+    title: "Shakti, Mahavidya & Gita Study Circles",
+    summary: "Small interactive sessions exploring the Ten Mahavidyas, Bhagavad Gita, and Bhakti traditions with open, thoughtful Q&A.",
+    format: "Live Small-Group Workshop"
+  },
+  {
+    id: "srv-voice",
+    category: "Creative Collaboration",
+    title: "Devotional Stotra Narration & Cultural Projects",
+    summary: "Stotra recitations, bhajan collaborations, cultural storytelling, and curated brand partnerships aligned with DF Lifestyle & Devotion.",
+    format: "Studio / Remote Production"
+  },
+  {
+    id: "srv-ebooks",
+    category: "Digital Editions",
+    title: "Curated Guides & Sadhana Planners (Upcoming)",
+    summary: "Downloadable bilingual guides on daily home puja, Solah Shringar symbolism, and the 51 Shakti Peethas.",
+    format: "Digital PDF / Interactive Edition"
+  },
+  {
+    id: "srv-talks",
+    category: "Media & Speaking",
+    title: "Podcasts, Panels & Cultural Talks",
+    summary: "Thoughtful discussions on Divine Feminine philosophy, Bengali heritage, and inclusive spirituality for events and media platforms.",
+    format: "Virtual & In-Person Invitations"
   }
 ];

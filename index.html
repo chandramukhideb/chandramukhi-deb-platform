@@ -33,7 +33,7 @@
     "alternateName": "DF Lifestyle & Devotion",
     "url": "https://chandramukhideb.blogspot.com/",
     "sameAs": [
-      "https://www.youtube.com/chandramukhideb",
+      "https://www.youtube.com/@chandramukhideb",
       "https://www.instagram.com/chandramukhideb"
     ],
     "description": "Creative and spiritual personality exploring devotion, Bengali heritage, Divine Feminine philosophy, classical arts, and thoughtful self-expression."
@@ -41,6 +41,7 @@
   </script>
 </head>
 <body>
+  <div id="reading-progress-bar" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- HEADER -->
@@ -55,13 +56,36 @@
       </a>
 
       <nav class="primary-nav" aria-label="Primary Navigation">
-        <a href="#journey" data-i18n="nav_about">My Journey</a>
-        <a href="#spirituality" data-i18n="nav_spirituality">Spirituality</a>
-        <a href="#conversations" data-i18n="nav_conversations">Sacred Conversations</a>
-        <a href="#shakti-peethas" data-i18n="nav_peethas">51 Shakti Peethas</a>
-        <a href="#music-arts" data-i18n="nav_music">Music &amp; Arts</a>
-        <a href="#lifestyle" data-i18n="nav_lifestyle">Lifestyle &amp; Culture</a>
-        <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+        <a href="#journey" data-i18n="nav_about">Journey</a>
+
+        <div class="nav-item">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false" data-i18n="nav_sanctuary">Sanctuary ▾</button>
+          <div class="nav-dropdown-menu">
+            <a href="#puja-seva" data-i18n="nav_puja">🪔 Virtual Puja &amp; Seva Game</a>
+            <a href="#spirituality" data-i18n="nav_spirituality">🪷 Spirituality &amp; 108 Mala</a>
+            <a href="#scriptures-lab" data-i18n="nav_lab">📜 Techniques &amp; Scriptures Lab</a>
+            <a href="#shakti-peethas" data-i18n="nav_peethas">🔱 51 Shakti Peethas Atlas</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false" data-i18n="nav_series_offerings">Series &amp; Offerings ▾</button>
+          <div class="nav-dropdown-menu">
+            <a href="#mahavidyas" data-i18n="nav_mahavidyas">🌺 Mahavidyas, Navadurga &amp; Bhavas</a>
+            <a href="#conversations" data-i18n="nav_conversations">💬 Sacred Conversations</a>
+            <a href="#services" data-i18n="nav_services">✨ Offerings &amp; Guidance</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false" data-i18n="nav_music_culture">Music &amp; Culture ▾</button>
+          <div class="nav-dropdown-menu">
+            <a href="#music-arts" data-i18n="nav_music">🎶 Meditation Music &amp; Stotras</a>
+            <a href="#lifestyle" data-i18n="nav_lifestyle">🪷 Saree Studio &amp; Solah Shringar</a>
+            <a href="#gallery" data-i18n="nav_gallery">🖼️ Portrait Gallery</a>
+          </div>
+        </div>
+
         <a href="#support" data-i18n="nav_support">Support</a>
         <a href="#connect" data-i18n="nav_connect">Connect</a>
       </nav>
@@ -72,6 +96,10 @@
           <button type="button" class="lang-btn" data-lang="hi">हिं</button>
           <button type="button" class="lang-btn" data-lang="bn">বাং</button>
         </div>
+        <button type="button" id="global-search-open" class="icon-btn" title="Search across all dimensions (Ctrl+K)" aria-label="Search site">🔍</button>
+        <button type="button" id="bookmarks-open-btn" class="icon-btn" title="My Saved Reflections" aria-label="Saved Reflections" style="position:relative;">
+          ☆<span id="bookmark-count-badge" class="badge-count" hidden>0</span>
+        </button>
         <button type="button" id="more-lang-btn" class="icon-btn" title="More national &amp; international languages (Google Translate)" aria-label="More languages">🌐</button>
         <button type="button" id="tanpura-toggle-btn" class="icon-btn" title="Toggle Ambient Tanpura Drone" aria-label="Toggle Ambient Tanpura" aria-pressed="false">ॐ</button>
         <button type="button" id="mobile-menu-open" class="icon-btn mobile-menu-toggle" aria-label="Open navigation menu">☰</button>
@@ -91,10 +119,14 @@
       </div>
       <a href="#top" data-i18n="nav_home">Home</a>
       <a href="#journey" data-i18n="nav_about">My Journey</a>
-      <a href="#spirituality" data-i18n="nav_spirituality">Spirituality</a>
+      <a href="#puja-seva">Virtual Puja &amp; Seva Game</a>
+      <a href="#scriptures-lab">Techniques &amp; Scriptures Lab</a>
+      <a href="#spirituality" data-i18n="nav_spirituality">Spirituality &amp; 108 Mala</a>
+      <a href="#mahavidyas">Mahavidyas &amp; Navadurga</a>
       <a href="#conversations" data-i18n="nav_conversations">Sacred Conversations</a>
       <a href="#shakti-peethas" data-i18n="nav_peethas">51 Shakti Peethas</a>
-      <a href="#music-arts" data-i18n="nav_music">Music &amp; Arts</a>
+      <a href="#services" data-i18n="nav_services">Offerings</a>
+      <a href="#music-arts" data-i18n="nav_music">Music &amp; Meditation Library</a>
       <a href="#lifestyle" data-i18n="nav_lifestyle">Lifestyle &amp; Culture</a>
       <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
       <a href="#support" data-i18n="nav_support">Support</a>
@@ -105,7 +137,7 @@
   <!-- MAIN MODULAR CONTENT -->
   <main id="main-content">
     <!-- 1. HERO -->
-    <section id="top" class="hero" data-module-id="hero">
+    <section id="top" class="hero" data-module-id="hero" data-hub-group="hero">
       <!-- Subtle Sacred Mandala SVG Backdrop -->
       <svg class="hero-mandala-bg" viewBox="0 0 200 200" aria-hidden="true">
         <g fill="none" stroke="#681725" stroke-width="0.7">
@@ -146,13 +178,14 @@
           </div>
 
           <div class="hero-frame">
-            <div class="hero-frame-inner">
-              <img src="assets/images/logo-banner.jpg" alt="DF Lifestyle and Devotion Chandramukhi Deb emblem" class="hero-banner-img" />
-              <h3 style="color:var(--gold-light); margin-bottom:6px;">One Spirit, Many Expressions</h3>
-              <p class="portrait-placeholder-note">
-                Devotion without dogma • Rational inquiry • Traditional Bengali aesthetics • Classical arts.
-                <br /><em>(Owner portrait photograph can be uploaded anytime via the Admin Dashboard.)</em>
-              </p>
+            <div class="hero-frame-inner" style="padding:14px;">
+              <img id="hero-rotating-img" src="assets/images/navratri/navratri-02-namaskara-durga.jpg" alt="Chandramukhi Deb in temple Namaskara devotion before Maa Durga" style="width:100%; max-height:370px; object-fit:cover; object-position:top center; border-radius:12px; border:1px solid var(--gold);" />
+              <div style="padding:12px 6px 4px;">
+                <h3 style="color:var(--gold-light); margin-bottom:4px;">One Spirit, Many Expressions</h3>
+                <p class="portrait-placeholder-note" style="margin:0;">
+                  Shakti Devotion • Rational Inquiry • Bengali Heritage &amp; Classical Arts
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -178,54 +211,110 @@
 
           <button type="button" id="next-reflection-btn" class="btn btn-outline btn-sm" data-i18n="new_reflection">New Reflection</button>
         </div>
+
+        <div id="cd-facts-ticker" class="cd-facts-ticker" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- APP-STYLE INTERACTIVE LAUNCHER GRID -->
+    <section id="cd-launcher-root" aria-label="Sanctuary Launcher"></section>
+
+    <!-- 1B. INTERACTIVE VIRTUAL PUJA & SEVA SANCTUARY -->
+    <section id="puja-seva" class="section" data-module-id="pujaSeva" data-hub-group="sadhana">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="puja_eyebrow">Interactive Bengali Panchang &amp; Panchopachara Seva</span>
+          <h2 data-i18n="puja_title">Virtual Home Temple &amp; Festival Puja</h2>
+          <p class="lead" data-i18n="puja_lead">
+            Switch between Nitya, Durga Puja, Kali Puja, Ekadashi, Janmashtami &amp; Saraswati Puja—and perform interactive offerings calmly.
+          </p>
+          <div class="sacred-divider">✦ 🪔 ✦</div>
+        </div>
+        <div id="puja-seva-root"></div>
+      </div>
+    </section>
+
+    <!-- 1B-2. SACRED TRUTHS VS MISCONCEPTIONS (3D FLIP CARDS & QUIZ) -->
+    <section id="myth-quiz-section" class="section section-ivory" data-module-id="mythQuiz">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Interactive 3D Cards &amp; Quiz</span>
+          <h2>Sacred Truths vs Common Misconceptions</h2>
+          <p class="lead">Flip cards to explore Shakti philosophy, Bhakti, Sringar, and rational spirituality—or test yourself in the quick quiz.</p>
+          <div class="sacred-divider">✦ 🃏 ✦</div>
+        </div>
+        <div id="myth-quiz-root"></div>
+      </div>
+    </section>
+
+    <!-- 1C. SPIRITUAL TECHNIQUES & HINDU SCRIPTURES VISUAL LIBRARY -->
+    <section id="scriptures-lab" class="section section-ivory" data-module-id="scripturesLab" data-hub-group="scriptures">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="lab_eyebrow">Visual Techniques &amp; Sacred Knowledge Library</span>
+          <h2 data-i18n="lab_title">Spiritual Practices &amp; Visual Scripture Explorer</h2>
+          <p class="lead" data-i18n="lab_lead">
+            Follow the live breathing orb and explore Ramayana, Mahabharata, Upanishads, all 18 Mahapuranas, and Multiple Gitas.
+          </p>
+          <div class="sacred-divider">✦ 📜 ✦</div>
+        </div>
+
+        <h3 style="margin:0 0 16px;">Part I — Visual Guide to Spiritual Techniques &amp; Breath Pacer</h3>
+        <div id="techniques-visual-root" style="margin-bottom:48px;"></div>
+
+        <h3 style="margin:0 0 14px;">Part II — Hindu Spirituality &amp; Sacred Texts Visual Story Library</h3>
+        <p style="color:var(--text-secondary); margin-bottom:16px;">
+          Covers Ramayana (Valmiki), Mahabharata (Vyasa), Mukhya Upanishads, all 18 Mahapuranas (including Devi Bhagavata &amp; Markandeya Devi Mahatmya), and Bhagavad Gita + Sister Gitas.
+        </p>
+        <div id="scriptures-visual-root"></div>
       </div>
     </section>
 
     <!-- 2. ABOUT / MY JOURNEY -->
-    <section id="journey" class="section section-ivory" data-module-id="journeyPreview">
+    <section id="journey" class="section section-ivory" data-module-id="journeyPreview" data-hub-group="sadhana">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow" data-i18n="about_eyebrow">About / My Journey</span>
-          <h2 data-i18n="about_title">One Soul, Many Expressions</h2>
+          <h2 data-i18n="about_title">“I Am One Person With Many Expressions”</h2>
           <p class="lead">
-            Chandramukhi Deb is a creative and spiritual voice whose journey explores devotion, traditional Bengali heritage, Divine Feminine expression, classical beauty, and thoughtful self-reflection—without reducing human personality to any single narrow label.
+            Welcome to the world of Chandramukhi Deb—a journey of devotion, expression, beauty, wisdom, creativity, and the many ways of experiencing life without confining personality to a single label.
           </p>
           <div class="sacred-divider">✦ 🪷 ✦</div>
         </div>
 
         <div class="grid grid-3">
           <article class="card">
-            <span class="card-tag">Identity &amp; Worldview</span>
-            <h3>Who is Chandramukhi Deb?</h3>
+            <span class="card-tag">Identity &amp; Philosophy</span>
+            <h3>One Soul, Complementary Dimensions</h3>
             <p>
-              Creator of <strong>DF Lifestyle &amp; Devotion</strong> and administrator of the Quora community <em>Divine Spiritual Awakening and Lifestyle</em>, sharing writings, visual stotras, and dialogues on embodied spirituality.
+              Chandramukhi Deb is a spiritual seeker, devotee, creative storyteller, classical arts enthusiast, rational observer, and practitioner of household seva. External appearance, inner emotion, and devotional mood relate to one another—yet each deserves thoughtful respect without rigid labels.
             </p>
-            <p class="card-meta"><em>[Editable Bio Slot: Add personal milestones, hometown memories &amp; early inspirations in Admin]</em></p>
+            <p class="card-meta"><em>Creator of DF Lifestyle &amp; Devotion • Quora Space Administrator</em></p>
           </article>
 
           <article class="card">
             <span class="card-tag">Spiritual Development</span>
-            <h3>Devotion With Rational Clarity</h3>
+            <h3>Devi, Shakti, Shiva &amp; Radha-Krishna</h3>
             <p>
-              Rooted in Shakta traditions, the Ten Mahavidyas, Ardhanarishwara consciousness, and Radha-Krishna Bhakti—welcoming sincere questions, philosophical reflection, and inclusivity alongside daily ritual.
+              Rooted in Devi &amp; Shakti worship (Durga, Kali, Ten Mahavidyas, Navadurga), Shiva-Parvati unity, and Radha-Krishna Bhakti (Dasi, Sakhi, Madhurya &amp; Vatsalya bhavas)—honouring both intuitive devotion and rational questioning.
             </p>
-            <p class="card-meta"><em>[Editable Slot: Expand personal sadhana reflections anytime]</em></p>
+            <p class="card-meta"><em>Important Mantra: Om Aim Hreem Klim Chamundaye Vichche</em></p>
           </article>
 
           <article class="card">
-            <span class="card-tag">Heritage &amp; Artistry</span>
-            <h3>Bengali Culture &amp; Divine Feminine</h3>
+            <span class="card-tag">Bengali Heritage &amp; Aesthetics</span>
+            <h3>Dignity, Saree &amp; Living Culture</h3>
             <p>
-              Honouring handloom sarees, Solah Shringar, classical music, dance, and storytelling—affirming that feminine aesthetics carry deep dignity, intelligence, and sacred warmth.
+              Celebrating Bengali white-and-red Laal-Paar sarees, Jamdani, Banarasi, Solah Shringar, alta, sakha-pola, classical music, and cooking naivedya as seva—turning everyday living into quiet art and devotion.
             </p>
-            <p class="card-meta"><em>[Editable Slot: Upcoming collaborations &amp; creative vision]</em></p>
+            <p class="card-meta"><em>Graceful, modest, traditional &amp; intellectually curious</em></p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- 3. SPIRITUALITY & DEVOTION + BLOGGER FEED -->
-    <section id="spirituality" class="section" data-module-id="spirituality">
+    <section id="spirituality" class="section" data-module-id="spirituality" data-hub-group="sadhana">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow" data-i18n="spirituality_eyebrow">Spirituality &amp; Devotion</span>
@@ -237,13 +326,57 @@
         <div id="spirituality-filters" class="filter-bar" aria-label="Filter by Deity"></div>
         <div id="spirituality-grid" class="grid grid-3"></div>
 
+        <!-- Interactive 108-Bead Sacred Mala Japa Counter -->
+        <div class="mala-card" aria-label="Interactive 108-Bead Mala Japa Counter">
+          <div style="text-align:center;">
+            <svg id="mala-svg-ring" viewBox="0 0 160 160" width="170" height="170" style="margin:0 auto;"></svg>
+          </div>
+          <div>
+            <span class="card-tag">Interactive Sadhana Tool • 108-Bead Mala</span>
+            <h3 style="margin-bottom:6px;">Sacred Mantra Japa Counter</h3>
+            <p id="mala-mantra-text" style="font-family:var(--font-serif); font-size:1.25rem; font-style:italic; color:var(--burgundy); margin:4px 0 12px;"></p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px;">
+              <label for="mala-mantra-select" class="sr-only">Choose Mantra</label>
+              <select id="mala-mantra-select" class="form-select" style="max-width:290px;"></select>
+              <button type="button" id="mala-tap-btn" class="btn btn-primary btn-sm">Count Bead (+1)</button>
+              <button type="button" id="mala-reset-btn" class="btn btn-outline btn-sm">Reset</button>
+            </div>
+            <small style="color:var(--text-secondary);">
+              Current Bead: <strong id="mala-count">0</strong> / 108 &nbsp;•&nbsp; Completed Malas: <strong id="mala-rounds">0</strong>
+            </small>
+          </div>
+        </div>
+
         <h3 style="margin:52px 0 18px; text-align:center;">Latest Writings from Blogger (<code>chandramukhideb.blogspot.com</code>)</h3>
         <div id="blogger-posts-feed" class="grid grid-3"></div>
       </div>
     </section>
 
+    <!-- 3B. FLAGSHIP SERIES: TEN MAHAVIDYAS, NAVADURGA, BHAVAS & MYTHOLOGY -->
+    <section id="mahavidyas" class="section section-ivory" data-module-id="mahavidyas" data-hub-group="dialogue">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="mahavidyas_eyebrow">Educational &amp; Devotional Series</span>
+          <h2 data-i18n="mahavidyas_title">Mahavidyas, Navadurga, Bhavas &amp; Sacred Narratives</h2>
+          <p class="lead">
+            Explore the Ten Mahavidyas, Nine Forms of Durga, Bhakti Bhavas, and mythological transformations (Mohini, Brihannala, Ila, Aravan) with cultural clarity and scriptural context.
+          </p>
+          <div class="sacred-divider">✦ 🔱 ✦</div>
+        </div>
+
+        <div id="series-tabs" class="filter-bar">
+          <button type="button" class="pill-btn active" data-series-tab="mahavidyas">Ten Mahavidyas (10)</button>
+          <button type="button" class="pill-btn" data-series-tab="navadurga">Navadurga (9)</button>
+          <button type="button" class="pill-btn" data-series-tab="bhavas">Devotional Bhavas (4)</button>
+          <button type="button" class="pill-btn" data-series-tab="mythology">Sacred Transformations (4)</button>
+        </div>
+
+        <div id="series-grid" class="grid grid-3"></div>
+      </div>
+    </section>
+
     <!-- 4. SACRED CONVERSATIONS -->
-    <section id="conversations" class="section section-ivory" data-module-id="conversations">
+    <section id="conversations" class="section section-ivory" data-module-id="conversations" data-hub-group="dialogue">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow" data-i18n="conversations_eyebrow">Flagship Dialogue</span>
@@ -257,11 +390,37 @@
         </div>
 
         <div id="conversations-grid" class="grid grid-2"></div>
+
+        <!-- Two Perspectives: Rational Reflection & Devotional Experience -->
+        <div class="card" style="margin-top:32px; padding:26px;">
+          <span class="card-tag">Two Perspectives of One Person</span>
+          <h3>Masculine Self (Rational Reflection) &amp; Chandramukhi (Devotional Experience)</h3>
+          <p style="color:var(--text-secondary);">
+            Two complementary presentation perspectives of one undivided person—exploring how analytical questioning and intuitive devotion enrich each other.
+          </p>
+          <div id="two-perspectives-tabs" class="filter-bar" style="justify-content:flex-start; margin:14px 0 10px;"></div>
+          <div id="two-perspectives-view" class="two-perspectives-grid"></div>
+          <div id="two-perspectives-vote" class="notice-box" style="margin-top:18px;"></div>
+
+          <form id="two-perspectives-ask-form" style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border-subtle); display:grid; gap:10px;">
+            <strong style="font-size:0.95rem;">Ask Chandramukhi &amp; Rational Self (Anonymous YouTube Topic Prompt)</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <select name="lens" class="form-select" style="max-width:220px;" aria-label="Preferred lens">
+                <option value="Both Perspectives">Both Perspectives</option>
+                <option value="Devotional Experience">Devotional Experience</option>
+                <option value="Rational Inquiry">Rational Inquiry</option>
+              </select>
+              <input type="text" name="question" class="form-input" style="flex:1; min-width:220px;" placeholder="Share a thoughtful question or topic for future videos..." required />
+              <button type="submit" class="btn btn-primary btn-sm">Send Anonymously</button>
+            </div>
+            <small id="two-perspectives-ask-status" style="color:var(--burgundy); font-weight:600;"></small>
+          </form>
+        </div>
       </div>
     </section>
 
     <!-- 5. 51 SHAKTI PEETHAS ATLAS -->
-    <section id="shakti-peethas" class="section section-burgundy" data-module-id="shaktiAtlas">
+    <section id="shakti-peethas" class="section section-burgundy" data-module-id="shaktiAtlas" data-hub-group="dialogue">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow" data-i18n="peethas_eyebrow">Expandable Sacred Atlas</span>
@@ -303,15 +462,40 @@
       </div>
     </section>
 
-    <!-- 6. MUSIC, BHAJANS & CLASSICAL ARTS -->
-    <section id="music-arts" class="section" data-module-id="musicArts">
+    <!-- 6. SERVICES & OFFERINGS FOR VIEWERS -->
+    <section id="services" class="section section-ivory" data-module-id="services" data-hub-group="community">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="services_eyebrow">Services &amp; Offerings • Sustaining the Journey</span>
+          <h2 data-i18n="services_title">Work &amp; Connect With Chandramukhi</h2>
+          <p class="lead">
+            Thoughtful personal guidance, Bengali cultural &amp; saree styling, study circles, and creative collaborations designed to serve viewers meaningfully.
+          </p>
+          <div class="sacred-divider">✦ 🪔 ✦</div>
+        </div>
+        <div id="services-grid" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 7. MUSIC, BHAJANS & CLASSICAL ARTS -->
+    <section id="music-arts" class="section" data-module-id="musicArts" data-hub-group="culture">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow" data-i18n="music_eyebrow">Music, Bhajans &amp; Classical Arts</span>
-          <h2 data-i18n="music_title">Sound as Devotion</h2>
+          <h2 data-i18n="music_title">Soothing Sound &amp; Meditation Library</h2>
           <p class="lead">
-            Visual stotras, Shyama Sangeet, Radha-Krishna compositions, classical singing, and devotional dance—accompanied by the built-in Tanpura drone in the header.
+            Listen to uploaded Bansuri meditation tracks, offline Tanpura &amp; Singing Bowl soundscapes, visual stotras, Shyama Sangeet, and classical dance reflections.
           </p>
+        </div>
+
+        <div class="card" style="margin-bottom:32px; padding:24px;">
+          <span class="card-tag">Interactive Audio Sanctuary • Autoplay Enabled Player</span>
+          <h3 style="margin-bottom:8px;">Spiritual &amp; Peaceful Meditation Music Library</h3>
+          <p style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:14px;">
+            Features Chandramukhi's uploaded Bansuri &amp; Santoor meditation track alongside built-in Web Audio singing bowls, Nadabrahma tanpura, and evening raga ambience.
+          </p>
+          <div id="meditation-library-filters" class="filter-bar" style="justify-content:flex-start; margin-bottom:14px;"></div>
+          <div id="meditation-library-grid" class="grid grid-3"></div>
         </div>
 
         <div class="grid grid-2" style="margin-bottom:32px; align-items:center;">
@@ -322,7 +506,7 @@
               Watch visual stotras such as the Ardhanarishwara Stotram, Goddess series, bhajan reflections, and cultural talks directly on Chandramukhi Deb's YouTube channel.
             </p>
             <div class="card-meta">
-              <a href="https://www.youtube.com/chandramukhideb" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <a href="https://www.youtube.com/@chandramukhideb" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                 Open YouTube Channel →
               </a>
             </div>
@@ -349,7 +533,7 @@
     </section>
 
     <!-- 7. LIFESTYLE, BEAUTY & CULTURE + SOLAH SHRINGAR -->
-    <section id="lifestyle" class="section section-ivory" data-module-id="lifestyle">
+    <section id="lifestyle" class="section section-ivory" data-module-id="lifestyle" data-hub-group="culture">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow" data-i18n="lifestyle_eyebrow">Lifestyle, Beauty &amp; Bengali Heritage</span>
@@ -359,7 +543,13 @@
           </p>
         </div>
 
-        <div id="lifestyle-grid" class="grid grid-4" style="margin-bottom:46px;"></div>
+        <div id="lifestyle-grid" class="grid grid-4" style="margin-bottom:34px;"></div>
+
+        <div class="card" style="padding:26px; margin-bottom:28px;">
+          <span class="card-tag">Visual Lookbook &amp; Heritage Guide</span>
+          <h3 data-i18n="saree_studio_title" style="margin-bottom:12px;">Interactive Bengali Saree Drape &amp; Motif Studio</h3>
+          <div id="saree-studio-root"></div>
+        </div>
 
         <div class="card" style="padding:28px;">
           <h3 style="margin-bottom:6px;">Interactive Solah Shringar (The Sixteen Sacred Adornments)</h3>
@@ -371,7 +561,7 @@
     </section>
 
     <!-- 8. MEDIA GALLERY -->
-    <section id="gallery" class="section" data-module-id="gallery">
+    <section id="gallery" class="section" data-module-id="gallery" data-hub-group="culture">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow" data-i18n="gallery_eyebrow">Visual Archive</span>
@@ -385,7 +575,7 @@
     </section>
 
     <!-- 9. SUPPORT / DONATE -->
-    <section id="support" class="section section-ivory" data-module-id="support">
+    <section id="support" class="section section-ivory" data-module-id="support" data-hub-group="community">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow" data-i18n="support_eyebrow">Voluntary Personal Creator Support</span>
@@ -422,6 +612,9 @@
                 <a id="upi-deep-link" href="#" class="btn btn-primary btn-sm" style="margin-bottom:14px;">
                   Open UPI App on Mobile →
                 </a>
+                <button type="button" id="support-thankyou-card-btn" class="btn btn-gold btn-sm" style="margin-bottom:12px;">
+                  🎴 Download Thank-You Blessing Card
+                </button>
                 <div id="intl-support-box" style="margin-top:10px; font-size:0.92rem; color:var(--text-secondary);"></div>
               </div>
             </div>
@@ -463,7 +656,7 @@
     </section>
 
     <!-- 10. CONNECT / CONTACT & NEWSLETTER -->
-    <section id="connect" class="section" data-module-id="connect">
+    <section id="connect" class="section" data-module-id="connect" data-hub-group="community">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow" data-i18n="connect_eyebrow">Community &amp; Enquiries</span>
@@ -584,6 +777,28 @@
       </div>
     </div>
   </div>
+
+  <div id="bookmarks-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <button type="button" id="bookmarks-close" class="modal-close" aria-label="Close saved reflections">✕</button>
+      <span class="card-tag">Privacy-Conscious Local Storage</span>
+      <h2>My Saved Sanctuary</h2>
+      <p style="color:var(--text-secondary); font-size:0.92rem;">Reflections you bookmarked on this device.</p>
+      <div id="bookmarks-list"></div>
+    </div>
+  </div>
+
+  <div id="global-search-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <button type="button" id="global-search-close" class="modal-close" aria-label="Close search">✕</button>
+      <span class="card-tag">Unified Knowledge Search (Ctrl+K)</span>
+      <h2>Search Chandramukhi’s World</h2>
+      <input id="global-search-input" type="search" class="search-input" placeholder="Search deities, Mahavidyas, 51 Shakti Peethas, Shringar, conversations..." style="margin:12px 0 16px;" />
+      <div id="global-search-results" style="display:grid; gap:10px; max-height:55vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <button type="button" id="back-to-top-btn" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
 
   <!-- FLOATING AI COMPANION -->
   <button type="button" id="ai-fab-btn" class="ai-fab" aria-label="Open Chandramukhi AI Reflection Guide">

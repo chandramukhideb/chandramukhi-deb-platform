@@ -73,18 +73,45 @@
     }
     .cd-nav a:hover { background: rgba(198, 151, 73, 0.18); }
 
-    /* Hero Banner (Home) */
-    .cd-hero {
-      padding: 46px 0;
-      background: linear-gradient(180deg, var(--bg-pearl), var(--bg-ivory));
-      border-bottom: 1px solid rgba(104, 23, 37, 0.1);
+    /* Main Sanctuary Showcase First */
+    .cd-showcase {
+      padding: 40px 0 34px;
+      background: radial-gradient(circle at top center, #FAF7F2 0%, #F1E6D6 100%);
+      border-bottom: 2px solid rgba(198, 151, 73, 0.45);
       text-align: center;
     }
-    .cd-hero h2 { font-family: var(--font-serif); font-size: clamp(1.9rem, 3.8vw, 3rem); margin: 0 0 10px; color: var(--burgundy-deep); }
+    .cd-showcase h2 { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3.15rem); margin: 0 0 10px; color: var(--burgundy-deep); }
+    .cd-portal-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px; margin: 22px 0; text-align: left;
+    }
+    .cd-portal-card {
+      background: #fff; border: 1px solid rgba(198, 151, 73, 0.42);
+      border-radius: 12px; padding: 14px; text-decoration: none;
+      color: var(--text-main); transition: transform 0.18s, box-shadow 0.18s;
+      display: block;
+    }
+    .cd-portal-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(46, 7, 14, 0.08); }
+    .cd-portal-card strong { display: block; color: var(--burgundy-deep); font-size: 0.96rem; margin-bottom: 4px; }
+    .cd-portal-card small { color: var(--text-muted); font-size: 0.8rem; line-height: 1.4; display: block; }
+    .cd-live-frame-wrap {
+      margin-top: 20px; background: #fff; border: 2px solid var(--gold);
+      border-radius: 14px; overflow: hidden; display: none;
+      box-shadow: 0 16px 36px rgba(46, 7, 14, 0.14);
+    }
+    .cd-live-frame-wrap.open { display: block; }
+    .cd-live-frame { width: 100%; height: 640px; border: 0; display: block; background: #FAF7F2; }
+    .cd-journal-banner {
+      padding: 24px 0 8px; display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 10px; border-bottom: 1px solid rgba(198, 151, 73, 0.3);
+    }
     .cd-btn {
       display: inline-block; padding: 10px 22px; border-radius: 999px;
       background: linear-gradient(135deg, var(--vermilion), var(--burgundy));
-      color: #fff !important; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+      color: #fff !important; text-decoration: none; font-weight: 600; font-size: 0.9rem; border: 0; cursor: pointer;
+    }
+    .cd-btn-outline {
+      background: #fff; color: var(--burgundy-deep) !important; border: 1.5px solid var(--gold);
     }
 
     /* Main Grid */
@@ -158,30 +185,71 @@
       </b:section>
 
       <nav aria-label='Blog Navigation' class='cd-nav'>
-        <a expr:href='data:blog.homepageUrl'>Home</a>
-        <a expr:href='data:blog.homepageUrl + "search/label/Spirituality"'>Spirituality</a>
-        <a expr:href='data:blog.homepageUrl + "search/label/Sacred%20Conversations"'>Conversations</a>
-        <a expr:href='data:blog.homepageUrl + "search/label/Culture"'>Culture &amp; Saree</a>
-        <!-- Link to Cloudflare Interactive Hub (Update URL after deploying Cloudflare Pages) -->
-        <a class='cd-btn' href='https://www.youtube.com/chandramukhideb' rel='noopener noreferrer' target='_blank'>YouTube &amp; Stotras</a>
+        <a class='cd-btn' href='https://chandramukhi-deb.pages.dev/'>Main Digital Sanctuary</a>
+        <a href='https://chandramukhi-deb.pages.dev/#puja-seva'>Virtual Puja</a>
+        <a href='https://chandramukhi-deb.pages.dev/#scriptures-lab'>Scriptures Lab</a>
+        <a href='https://chandramukhi-deb.pages.dev/#music-arts'>Meditation Audio</a>
+        <a href='#journal-section'>Blog Posts</a>
+        <a href='https://www.youtube.com/@chandramukhideb' rel='noopener noreferrer' target='_blank'>YouTube</a>
       </nav>
     </div>
   </header>
 
   <b:if cond='data:blog.pageType == "index"'>
-    <section class='cd-hero'>
+    <section class='cd-showcase'>
       <div class='cd-wrap'>
-        <p style='text-transform:uppercase; letter-spacing:0.16em; font-size:0.78rem; color:var(--vermilion); font-weight:600;'>
-          DF Lifestyle &amp; Devotion • Official Journal
+        <p style='text-transform:uppercase; letter-spacing:0.16em; font-size:0.78rem; color:var(--vermilion); font-weight:700; margin:0 0 8px;'>
+          Official Digital Ecosystem • DF Lifestyle &amp; Devotion
         </p>
-        <h2>Devotion, Heritage &amp; Thoughtful Expression</h2>
-        <p style='max-width:660px; margin:0 auto 20px; color:var(--text-muted);'>
-          Personal spiritual reflections, Shakti traditions, Bengali culture, music, and Sacred Conversations by Chandramukhi Deb.
+        <h2>Chandramukhi Deb — Interactive Sanctuary</h2>
+        <p style='max-width:720px; margin:0 auto 18px; color:var(--text-muted);'>
+          “I am one person with many expressions.” Explore our full interactive platform first—featuring Virtual Puja &amp; Seva, auto-playing Bansuri meditation music, visual Spiritual Techniques, Upanishads &amp; 18 Puranas, the 51 Shakti Peethas Atlas, and Chandramukhi AI—followed by written blog reflections below.
         </p>
-        <div id='google_translate_blogger' style='display:inline-block; margin-top:8px;'/>
+
+        <div style='display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:10px;'>
+          <a class='cd-btn' href='https://chandramukhi-deb.pages.dev/'>Open Full Interactive Sanctuary →</a>
+          <button class='cd-btn cd-btn-outline' id='cd-toggle-embed-btn' type='button'>Preview Live Site Right Here ▾</button>
+        </div>
+
+        <div class='cd-portal-grid'>
+          <a class='cd-portal-card' href='https://chandramukhi-deb.pages.dev/#puja-seva'>
+            <strong>🪔 Virtual Puja &amp; Seva Game</strong>
+            <small>Light ghee diya, ring the temple bell, offer hibiscus pushpanjali &amp; naivedya.</small>
+          </a>
+          <a class='cd-portal-card' href='https://chandramukhi-deb.pages.dev/#music-arts'>
+            <strong>🎶 Meditation Music Library</strong>
+            <small>Soothing Bansuri flute meditation, Nadabrahma tanpura &amp; @chandramukhideb stotras.</small>
+          </a>
+          <a class='cd-portal-card' href='https://chandramukhi-deb.pages.dev/#scriptures-lab'>
+            <strong>📜 Scriptures &amp; Yoga Lab</strong>
+            <small>Animated breath pacer + Ramayana, Mahabharata, Upanishads, 18 Puranas &amp; Gitas.</small>
+          </a>
+          <a class='cd-portal-card' href='https://chandramukhi-deb.pages.dev/#shakti-peethas'>
+            <strong>🔱 51 Shakti Peethas Atlas</strong>
+            <small>Interactive South Asia map uniting Puranic heritage with real geography.</small>
+          </a>
+        </div>
+
+        <div class='cd-live-frame-wrap' id='cd-live-frame-wrap'>
+          <div style='padding:10px 14px; background:#2E070E; color:#F6E8CC; display:flex; justify-content:space-between; align-items:center; font-size:0.84rem;'>
+            <span>Live Interactive Preview: <strong>chandramukhi-deb.pages.dev</strong></span>
+            <a href='https://chandramukhi-deb.pages.dev/' style='color:#E2BE78; font-weight:600;'>Open Fullscreen ↗</a>
+          </div>
+          <iframe class='cd-live-frame' data-src='https://chandramukhi-deb.pages.dev/' id='cd-live-iframe' loading='lazy' title='Chandramukhi Deb Official Website Preview'/>
+        </div>
       </div>
     </section>
   </b:if>
+
+  <div class='cd-wrap' id='journal-section'>
+    <div class='cd-journal-banner'>
+      <div>
+        <span style='text-transform:uppercase; letter-spacing:0.14em; font-size:0.74rem; color:var(--vermilion); font-weight:600;'>Written Essays &amp; Archive</span>
+        <h2 style='font-family:var(--font-serif); margin:2px 0 0; font-size:1.75rem; color:var(--burgundy-deep);'>Journal &amp; Blog Reflections</h2>
+      </div>
+      <a class='cd-btn cd-btn-outline' href='https://chandramukhi-deb.pages.dev/' style='font-size:0.82rem; padding:7px 14px;'>Visit Interactive Platform ↗</a>
+    </div>
+  </div>
 
   <div class='cd-wrap cd-layout'>
     <main>
@@ -270,7 +338,7 @@
         <h3>Connect &amp; Follow</h3>
         <p style='font-size:0.9rem; color:var(--text-muted);'>Follow DF Lifestyle &amp; Devotion across platforms:</p>
         <p>
-          <a href='https://www.youtube.com/chandramukhideb' rel='noopener noreferrer' target='_blank'>YouTube (@chandramukhideb)</a><br/>
+          <a href='https://www.youtube.com/@chandramukhideb' rel='noopener noreferrer' target='_blank'>YouTube (@chandramukhideb)</a><br/>
           <a href='https://www.instagram.com/chandramukhideb' rel='noopener noreferrer' target='_blank'>Instagram (@chandramukhideb)</a>
         </p>
       </div>
@@ -283,10 +351,24 @@
     </div>
   </footer>
 
-  <!-- Lightweight Related Posts & Google Translate Loader -->
+  <!-- Lightweight Related Posts & Showcase Frame Loader -->
   <script type='text/javascript'>
   //<![CDATA[
     (function(){
+      var toggleBtn = document.getElementById('cd-toggle-embed-btn');
+      var wrap = document.getElementById('cd-live-frame-wrap');
+      var frame = document.getElementById('cd-live-iframe');
+      if (toggleBtn && wrap && frame) {
+        toggleBtn.addEventListener('click', function(){
+          var willOpen = !wrap.classList.contains('open');
+          if (willOpen && !frame.getAttribute('src')) {
+            frame.setAttribute('src', frame.getAttribute('data-src'));
+          }
+          wrap.classList.toggle('open', willOpen);
+          toggleBtn.textContent = willOpen ? 'Hide Live Preview ▴' : 'Preview Live Site Right Here ▾';
+        });
+      }
+
       var relEl = document.getElementById('cd-related-posts');
       if (relEl) {
         var lbl = relEl.getAttribute('data-label');

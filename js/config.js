@@ -14,9 +14,9 @@ export const DEFAULT_SITE_CONFIG = {
 
   // Replace these with your live Cloudflare Worker & Supabase project values during deployment
   integrations: {
-    supabaseUrl: "", // e.g., "https://your-project.supabase.co"
-    supabaseAnonKey: "", // Public anon key only (protected by RLS policies in supabase/schema.sql)
-    cloudflareWorkerUrl: "", // e.g., "https://chandramukhi-api.your-subdomain.workers.dev"
+    supabaseUrl: "https://vgadvzkolmwqwjnaacat.supabase.co",
+    supabaseAnonKey: "sb_publishable_EotUyJXq9aXxmloaCqhHnQ_8QapkoZV",
+    cloudflareWorkerUrl: "https://chandramukhi-deb.chandramukhideb.workers.dev", // Live Cloudflare Worker URL
     bloggerJsonpOrigin: "https://chandramukhideb.blogspot.com"
   },
 
@@ -32,7 +32,7 @@ export const DEFAULT_SITE_CONFIG = {
       id: "youtube",
       platform: "YouTube",
       handle: "@chandramukhideb",
-      url: "https://www.youtube.com/chandramukhideb",
+      url: "https://www.youtube.com/@chandramukhideb",
       icon: "youtube",
       enabled: true
     },
@@ -102,11 +102,16 @@ export const DEFAULT_SITE_CONFIG = {
   // Modular Homepage Section Ordering & Visibility (Controlled from Admin Dashboard)
   homeModules: [
     { id: "hero", label: "Cinematic Hero & Sacred Diya Ritual", visible: true },
+    { id: "pujaSeva", label: "Interactive Virtual Puja & Seva Sanctuary", visible: true },
+    { id: "mythQuiz", label: "Sacred Truths vs Misconceptions (3D Flip & Quiz)", visible: true },
+    { id: "scripturesLab", label: "Spiritual Techniques & Sacred Texts Visual Library", visible: true },
     { id: "journeyPreview", label: "About & Philosophy Preview", visible: true },
     { id: "spirituality", label: "Spirituality, Devotion & Blogger Series", visible: true },
-    { id: "conversations", label: "Sacred Conversations & AI Reflection", visible: true },
+    { id: "mahavidyas", label: "Ten Mahavidyas, Navadurga & Bhavas", visible: true },
+    { id: "conversations", label: "Sacred Conversations & Two Perspectives", visible: true },
     { id: "shaktiAtlas", label: "51 Shakti Peethas Interactive Atlas", visible: true },
-    { id: "musicArts", label: "Music, Bhajans & Classical Arts", visible: true },
+    { id: "services", label: "Services & Offerings (Livelihood)", visible: true },
+    { id: "musicArts", label: "Music, Meditation Player & Classical Arts", visible: true },
     { id: "lifestyle", label: "Lifestyle, Saree & Solah Shringar", visible: true },
     { id: "gallery", label: "Media Gallery & Visual Stories", visible: true },
     { id: "support", label: "Support the Journey (Voluntary Patronage)", visible: true },
